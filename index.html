@@ -3,445 +3,341 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0d2321">
-  <title>Гостевой дом «Каролина» в Новой Гагре | 491 метр до моря</title>
-  <meta name="description" content="Гостевой дом «Каролина» в Новой Гагре: 491 метр до моря, номера с кондиционером, общая кухня, парковка во дворе. Бронирование по телефону +7 (940) 991-16-66.">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fff9ed">
+  <title>Гостевой дом «Каролина» в Новой Гагре | Номера и апартаменты</title>
+  <meta name="description" content="Номера и апартаменты до 6 гостей в Новой Гагре, улица Авидзба, 18А. Около 500 м до моря. Фотографии, сезонные цены и связь с хозяином по телефону +7 (940) 991-16-66.">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Гостевой дом «Каролина» в Новой Гагре">
-  <meta property="og:description" content="Море близко. Дом как у своих. 491 метр до пляжа, парковка во дворе, радушный приём.">
-  <meta property="og:image" content="assets/hero-gagra-1280.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каролина • Гостевой дом в Новой Гагре">
+  <meta property="og:description" content="Посмотрите номера, выберите даты и свяжитесь с хозяином. Гагра, улица Авидзба, 18А.">
+  <meta property="og:image" content="assets/gates-1200.webp">
+  <meta property="og:image:alt" content="Открытка с видом на дом за коваными воротами">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 721px)" imagesrcset="assets/hero-gagra-960.webp 960w, assets/hero-gagra-1280.webp 1280w, assets/hero-gagra-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 720px)" imagesrcset="assets/hero-gagra-mobile-720.webp 720w, assets/hero-gagra-mobile-1080.webp 1080w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержанию</a>
-
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="sun" viewBox="0 0 64 48">
+      <path fill="#e65a31" stroke="none" d="M15 30a17 17 0 1 1 34 0q-9-4-17 0t-17 0"/>
+      <path d="m32 3v5M20 6l2.5 4m-12 3 4 3M5 24l5 1M44 6l-2.5 4m12 3-4 3M59 24l-5 1" stroke="#df562b" stroke-width="2.5"/>
+      <path stroke-width="3" d="M3 33q7-4 14 0t15 0 15 0 14 0M8 40q5-3 10 0t14 0 14 0 10 0"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M3 4q3-3 5 0l2 4q.5 1-2 3 2 4 6 6l2-2q1-1 2 0l3 2q2 2-1 4C13 25-1 10 3 4Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18m-13 4h1m3 0h1m3 0h1"/></symbol>
+    <symbol id="images" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Перейти к содержанию</a>
   <header class="site-nav" id="siteNav">
-    <div class="wrap site-nav-inner">
-      <a class="brand" href="#top" aria-label="Гостевой дом Каролина, в начало">
-        <span class="brand-name">Каролина</span>
-        <span class="brand-sub">гостевой дом<br>Новая Гагра</span>
-      </a>
-      <nav class="nav-list" id="navList" aria-label="Разделы страницы">
-        <a class="nav-link is-active" href="#about" data-nav-link="about" aria-current="location">
-          <span class="nav-label nav-label-long">О доме</span>
-          <span class="nav-label nav-label-short">О доме</span>
-        </a>
-        <a class="nav-link" href="#rooms" data-nav-link="rooms">
-          <span class="nav-label nav-label-long">Номера</span>
-          <span class="nav-label nav-label-short">Номера</span>
-        </a>
-        <a class="nav-link" href="#location" data-nav-link="location">
-          <span class="nav-label nav-label-long">Расположение</span>
-          <span class="nav-label nav-label-short">Где мы</span>
-        </a>
-        <a class="nav-link" href="#reviews" data-nav-link="reviews">
-          <span class="nav-label nav-label-long">Впечатления</span>
-          <span class="nav-label nav-label-short">Отзывы</span>
-        </a>
-        <a class="nav-link" href="#booking" data-nav-link="booking">
-          <span class="nav-label nav-label-long">Бронирование</span>
-          <span class="nav-label nav-label-short">Бронь</span>
-        </a>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Каролина, в начало"><svg aria-hidden="true"><use href="#sun"/></svg>Каролина</a>
+      <nav class="nav-list" id="navList" aria-label="Разделы">
+        <a class="nav-link" href="#about">О доме</a>
+        <a class="nav-link" href="#rooms">Номера</a>
+        <a class="nav-link" href="#location">Как добраться</a>
+        <a class="nav-link" href="#reviews">Отзывы</a>
+        <a class="nav-link" href="#booking">Контакты</a>
       </nav>
+      <div class="nav-actions">
+        <a class="call" href="tel:+79409911666" aria-label="Позвонить хозяину, +7 940 991-16-66"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (940) 991-16-66</span></a>
+        <button type="button" id="themeToggle" aria-label="Включить тёмную тему">
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9.25 9.25 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg>
+          <svg class="day" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg>
+        </button>
+      </div>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="navList" aria-label="Меню"><span></span></button>
     </div>
   </header>
-
   <main id="main" tabindex="-1">
-    <section class="hero" id="top" data-nav="about" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
       <picture class="hero-media">
-        <source media="(max-width: 720px)" srcset="assets/hero-gagra-mobile-720.webp 720w, assets/hero-gagra-mobile-1080.webp 1080w" sizes="100vw" type="image/webp">
-        <source media="(min-width: 721px)" srcset="assets/hero-gagra-960.webp 960w, assets/hero-gagra-1280.webp 1280w, assets/hero-gagra-1920.webp 1920w" sizes="100vw" type="image/webp">
-        <img src="assets/hero-gagra-1280.jpg" width="1920" height="1080" alt="Закат над Чёрным морем в Гагре: солнце над водой, галечный берег и горы на горизонте" fetchpriority="high" decoding="async">
+        <source id="nightScene" media="(prefers-color-scheme: dark) and (scripting: enabled)" srcset="assets/night-1200.webp 1200w, assets/night-1860.webp 1860w" sizes="(max-width: 700px) 160vw, 100vw">
+        <img src="assets/gates-1860.webp" srcset="assets/gates-1200.webp 1200w, assets/gates-1860.webp 1860w" sizes="(max-width: 700px) 144vw, 100vw" width="1860" height="845" fetchpriority="high" alt="Рисованная открытка Гагры. За коваными воротами виден трёхэтажный дом с открытой галереей, вдали море и горы.">
       </picture>
-      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1 class="hero-title" id="hero-title">
-            <span class="hero-line"><span>Море близко.</span></span>
-            <span class="hero-line"><span>Дом как у своих.</span></span>
-          </h1>
-          <p class="hero-lead">Гостевой дом «Каролина» в Новой Гагре. До моря 491 метр, до рынка около пяти минут пешком, парковка во дворе.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#booking">Забронировать</a>
-            <a class="btn btn-dark" href="tel:+79409911666">Позвонить</a>
-          </div>
-        </div>
-      </div>
-      <div class="hero-sentinel" aria-hidden="true"></div>
-    </section>
-
-    <section class="section section-paper" id="about" data-nav="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="about-title">Дом во второй линии от моря</h2>
-          <p>До пляжа 491 метр, до рынка около 400 метров. В номерах есть кондиционер и свой санузел. В доме: общая кухня, стиральная машина и двор с парковкой.</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-gallery-wrap">
-            <div class="about-gallery" role="group" aria-label="Фотографии гостевого дома">
-              <button class="photo-button photo-button-wide" type="button" data-gallery="0" aria-label="Открыть фото: номер с кухонной зоной">
-                <img src="assets/photos/room-kitchenette-1024.webp" srcset="assets/photos/room-kitchenette-800.webp 800w, assets/photos/room-kitchenette-1024.webp 1024w" sizes="(min-width: 960px) 46vw, (min-width: 720px) 60vw, 92vw" width="1024" height="766" alt="Номер с двуспальной кроватью, телевизором и кухонной зоной" loading="lazy" decoding="async">
-              </button>
-              <button class="photo-button photo-button-a" type="button" data-gallery="3" aria-label="Открыть фото: двуспальная кровать в номере с деревянной стеной">
-                <img src="assets/photos/double-room-768.webp" srcset="assets/photos/double-room-640.webp 640w, assets/photos/double-room-768.webp 768w" sizes="(min-width: 960px) 22vw, (min-width: 720px) 30vw, 46vw" width="768" height="1024" alt="Двуспальная кровать в номере с деревянной стеной и кондиционером" loading="lazy" decoding="async">
-              </button>
-              <button class="photo-button photo-button-b" type="button" data-gallery="2" aria-label="Открыть фото: кухня с холодильником и микроволновкой">
-                <img src="assets/photos/kitchen-768.webp" srcset="assets/photos/kitchen-640.webp 640w, assets/photos/kitchen-768.webp 768w" sizes="(min-width: 960px) 22vw, (min-width: 720px) 30vw, 46vw" width="768" height="1024" alt="Кухня с холодильником, микроволновкой и шкафами" loading="lazy" decoding="async">
-              </button>
-            </div>
-            <p class="about-gallery-note">Фото из карточки гостевого дома на Яндекс Картах, июнь 2025.</p>
-          </div>
-
-          <div class="about-facts">
-            <div class="fact-group">
-              <h3>В номерах</h3>
-              <p>Кондиционер, телевизор, холодильник, горячая вода, душ и туалет.</p>
-            </div>
-            <div class="fact-group">
-              <h3>В доме</h3>
-              <p>Бесплатный Wi-Fi, общая кухня, стиральная машина, утюг и гладильная доска. Во дворе есть парковка.</p>
-            </div>
-            <div class="fact-group">
-              <h3>Приём</h3>
-              <p>На связи круглосуточно. Заезд после 14:00, выезд до 12:00.</p>
-            </div>
-            <button class="text-button" type="button" data-gallery="0">Все фото (11)</button>
-          </div>
-        </div>
-
-        <dl class="stat-band" aria-label="Коротко о расположении и связи">
-          <div class="stat">
-            <dt>до моря</dt>
-            <dd>491 м</dd>
-          </div>
-          <div class="stat">
-            <dt>до рынка</dt>
-            <dd>≈ 5 мин</dd>
-          </div>
-          <div class="stat">
-            <dt>до остановки «Осетинская улица»</dt>
-            <dd>130 м</dd>
-          </div>
-          <div class="stat">
-            <dt>на связи с гостями</dt>
-            <dd>24/7</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section section-surface" id="rooms" data-nav="rooms" aria-labelledby="rooms-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="rooms-title">Номера для пары, семьи и компании</h2>
-          <p>От двухместных номеров до апартаментов с кухней. Во всех номерах есть кондиционер, телевизор, холодильник и свой санузел. Свободные даты и точную цену подтверждает хозяин.</p>
-        </div>
-
-        <div class="rooms-layout">
-          <div class="rooms-visual">
-            <button class="photo-button photo-button-portrait" type="button" data-gallery="3" aria-label="Открыть фото: двуспальная кровать в номере с деревянной стеной">
-              <img src="assets/photos/double-room-768.webp" srcset="assets/photos/double-room-640.webp 640w, assets/photos/double-room-768.webp 768w" sizes="(min-width: 960px) 34vw, 92vw" width="768" height="1024" alt="Двуспальная кровать в номере с деревянной стеной и кондиционером" loading="lazy" decoding="async">
-            </button>
-          </div>
-
-          <div>
-            <ul class="room-list">
-              <li class="room-item">
-                <div class="room-head">
-                  <h3>Двухместный</h3>
-                  <span class="room-meta">2 гостя</span>
-                </div>
-                <p>Для пары или двоих друзей. Двуспальная кровать, кондиционер, телевизор, холодильник, душ и туалет.</p>
-              </li>
-              <li class="room-item">
-                <div class="room-head">
-                  <h3>Трёхместный</h3>
-                  <span class="room-meta">3 гостя</span>
-                </div>
-                <p>Для семьи с ребёнком. Три спальных места и всё необходимое для короткого отпуска.</p>
-              </li>
-              <li class="room-item">
-                <div class="room-head">
-                  <h3>Четырёхместный</h3>
-                  <span class="room-meta">4 гостя</span>
-                </div>
-                <p>Для компании или большой семьи. Четыре спальных места, кондиционер и свой санузел.</p>
-              </li>
-              <li class="room-item">
-                <div class="room-head">
-                  <h3>Апартаменты с кухней</h3>
-                  <span class="room-meta">до 6 гостей</span>
-                </div>
-                <p>Однокомнатные и трёхкомнатные варианты. Своя кухня, в трёхкомнатных есть балкон.</p>
-              </li>
-            </ul>
-
-            <div class="price-panel">
-              <p class="price-label">Ориентир по стоимости</p>
-              <p class="price-value">3 000-8 000 ₽</p>
-              <p class="price-note">за номер в сутки. Цена зависит от сезона и формата. Точную стоимость назовёт хозяин.</p>
-            </div>
+          <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Новая Гагра, Абхазия</p>
+          <h1 class="hero-title" id="heroTitle">Каролина</h1>
+          <p class="hero-lead">Гостевой дом для пар и&nbsp;семей.<br>До моря около 500&nbsp;метров.</p>
+          <div class="actions hero-actions">
+            <a class="btn primary" href="#rooms">Выбрать номер<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn outline" href="#booking"><svg aria-hidden="true"><use href="#calendar"/></svg>Уточнить даты</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-paper" id="location" data-nav="location" aria-labelledby="location-title">
+    <ul class="amenities wrap" aria-label="Удобства">
+      <li><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M4 32q5-5 10 0t10 0 10 0 10 0M5 39q5-5 10 0t10 0 10 0 9 0M13 31a11 11 0 1 1 22 0M24 6v6m-12-2 3 5M4 19l5 3m27-12-3 5m11 4-5 3"/></svg>Галечный пляж</li>
+      <li><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M11 18h26v14q0 5-5 5H16q-5 0-5-5ZM6 18h36m-31 6H4v-3m33 3h7v-3M14 15q10-8 20 0m-12-4V8h4v3M7 41h34"/></svg>Общая кухня</li>
+      <li><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M4 17q20-18 40 0M10 24q14-13 28 0M16 30q8-7 16 0"/><circle cx="24" cy="36" r="2.5" fill="currentColor"/></svg>Бесплатный Wi‑Fi</li>
+      <li><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M6 31V21l5-4 4-10h18l4 10 5 4v10Zm5-14h26M7 31v6h6v-6m22 0v6h6v-6M5 15h4m30 0h4M11 24h5m16 0h5m-16 3h6M3 40h42"/></svg>Парковка во дворе</li>
+    </ul>
+
+    <section id="about" class="wrap section about" aria-labelledby="aboutTitle">
+      <div class="intro">
+        <h2 id="aboutTitle">За коваными<br> воротами</h2>
+        <p>Во дворе цветёт клумба, под зонтами стоят столики. На первом этаже есть летняя кухня. Утром можно сходить на рынок за фруктами и приготовить завтрак дома.</p>
+        <p>На верхние этажи ведёт открытая лестница с коваными перилами. Лифта нет. Если с вами коляска, спросите Ёсика, на каком этаже свободна комната.</p>
+        <a class="text-link" href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">Посмотреть двор и фасад на ИдиСюда<svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="home-gallery">
+        <a class="photo home-main" data-gallery="0" href="assets/photos/house-atrium-1024.webp" aria-label="Все 14 фото, открыть галерею с фотографии лестницы">
+          <img src="assets/photos/house-atrium-1024.webp" width="1024" height="768" loading="lazy" alt="Открытая галерея и лестница с узорными перилами">
+          <span class="show-all"><svg aria-hidden="true"><use href="#images"/></svg>Все 14 фото</span>
+        </a>
+        <a class="photo" data-gallery="1" href="assets/photos/kitchen-768.webp" aria-label="Открыть фотографию кухни"><img src="assets/photos/kitchen-768.webp" width="768" height="1024" loading="lazy" alt="Кухонный уголок с чайником и микроволновой печью"></a>
+      </div>
+    </section>
+
+    <section class="rooms section" id="rooms" aria-labelledby="roomTitle">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="location-title">Море рядом, город тоже</h2>
-          <p>Адрес: Гагра, улица Авидзба, 18А, Новая Гагра. До пляжа 491 метр, до рынка около 400 метров, до центра 1,4 километра. Машину можно оставить во дворе.</p>
-        </div>
-
-        <div class="location-grid">
-          <div class="map-column">
-            <div class="map-frame">
-              <img src="assets/map-gagra-1520.webp" srcset="assets/map-gagra-800.webp 800w, assets/map-gagra-1520.webp 1520w" sizes="(min-width: 960px) 52vw, 92vw" width="1520" height="1000" alt="Карта Новой Гагры: улица Авидзба, 18А, недалеко от моря" loading="lazy" decoding="async">
-              <span class="map-marker" aria-hidden="true">
-                <span class="map-marker-label">Каролина</span>
-              </span>
-              <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
-            </div>
-            <div class="map-actions">
-              <p class="map-caption">Новая Гагра, вторая линия от моря</p>
-              <a class="ext-link" href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
-            </div>
-          </div>
-
-          <div class="location-side">
-            <figure class="coast">
-              <img src="assets/gagra-coast-1280.webp" srcset="assets/gagra-coast-800.webp 800w, assets/gagra-coast-1280.webp 1280w" sizes="(min-width: 960px) 32vw, 92vw" width="1280" height="720" alt="Гагра: колоннада на берегу, кипарисы, море и горы" loading="lazy" decoding="async">
-              <figcaption>Гагра, берег Чёрного моря</figcaption>
-            </figure>
-            <div class="address-block">
-              <p class="address-label">Адрес</p>
-              <p class="address-line">улица Авидзба, 18А</p>
-              <p class="address-sub">Новая Гагра, Абхазия</p>
-            </div>
+        <div class="room-heading">
+          <h2 id="roomTitle">Выбрать номер</h2>
+          <div class="party">
+            <label for="partySize">Сколько вас?</label>
+            <select id="partySize" aria-controls="roomList">
+              <option value="0">Все варианты</option>
+              <option value="1">1 гость</option><option value="2">2 гостя</option><option value="3">3 гостя</option>
+              <option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
+            </select>
           </div>
         </div>
-
-        <div class="distance-strip" aria-label="Расстояния">
-          <div class="distance">
-            <span class="distance-value">491 м</span>
-            <span class="distance-label">до моря, вторая линия</span>
+        <p class="room-lead">В номерах есть кондиционер, телевизор и холодильник. Постельное бельё и полотенца выдают на месте.</p>
+        <div class="room-browser">
+          <div class="room-visual">
+            <a class="photo room-cover" href="assets/photos/double-room-768.webp" id="roomCover" aria-label="Увеличить фото номера">
+              <img id="roomImage" src="assets/photos/double-room-768.webp" width="768" height="1024" alt="Двуспальная кровать у окна" loading="lazy">
+              <span class="show-all"><svg aria-hidden="true"><use href="#images"/></svg><span id="roomImageCount">Открыть фото</span></span>
+            </a>
+            <div class="thumbs" id="roomThumbs" aria-label="Фотографии выбранного номера" role="group"></div>
+            <p class="caption" id="roomCaption" aria-live="polite">Двуспальная кровать у окна</p>
           </div>
-          <div class="distance">
-            <span class="distance-value">130 м</span>
-            <span class="distance-label">до остановки «Осетинская улица»</span>
-          </div>
-          <div class="distance">
-            <span class="distance-value">1,4 км</span>
-            <span class="distance-label">до центра Гагры</span>
-          </div>
-          <div class="distance">
-            <span class="distance-value">33,5 км</span>
-            <span class="distance-label">до аэропорта Сочи</span>
+          <div class="room-list" id="roomList">
+            <p class="sr" id="filterStatus" role="status"></p>
+            <details class="room" data-type="double" data-min="1" data-max="2" open>
+              <summary>Двухместный<span>1–2 гостя</span></summary>
+              <div class="room-detail">
+                <p>Одна двуспальная кровать. В номере душ и туалет. Для приготовления еды можно пользоваться общей кухней.</p>
+                <a class="choose" href="#booking">Уточнить цену и даты<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </details>
+            <details class="room" data-type="triple" data-min="3" data-max="3">
+              <summary>Трёхместный<span>3 гостя</span></summary>
+              <div class="room-detail">
+                <p>Двуспальная и односпальная кровати, собственный душ и туалет. Кухня общая. Дополнительное место можно обсудить с хозяином.</p>
+                <a class="choose" href="#booking">Уточнить цену и даты<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </details>
+            <details class="room" data-type="family" data-min="4" data-max="5">
+              <summary>Семейный<span>4–5 гостей</span></summary>
+              <div class="room-detail">
+                <p>В одной комнате есть кровати, диван и кухонный уголок. Если вас пятеро, уточните дополнительное место. Спросите также, будет ли санузел отдельным.</p>
+                <a class="choose" href="#booking">Уточнить цену и даты<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </details>
+            <details class="room" data-type="apartment" data-min="4" data-max="6">
+              <summary>Апартаменты<span>до 6 гостей</span></summary>
+              <div class="room-detail">
+                <p>Отдельная кухня со столом и диваном. В одном из вариантов есть двухъярусная кровать. Уточните число спален и расположение кроватей на ваши даты.</p>
+                <a class="choose" href="#booking">Уточнить цену и даты<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </details>
+            <a class="text-link" href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">Больше фотографий номеров<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-sea-wash" id="reviews" data-nav="reviews" aria-labelledby="reviews-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="reviews-title">Что говорят гости</h2>
-          <p>В отзывах повторяются радушный приём, близость моря и рынка, возможность готовить самим и парковка во дворе.</p>
-        </div>
+    <section class="rates wrap" id="prices" aria-labelledby="ratesTitle">
+      <div>
+        <h2 id="ratesTitle">Цены на 2027 год</h2>
+        <p>Ориентир за номер в сутки по данным <a href="https://privettur.ru/gagra/h_114616/" target="_blank" rel="noopener noreferrer">ПриветТура</a>. Стоимость на ваши даты и доплату за дополнительное место подтвердит хозяин.</p>
+      </div>
+      <details>
+        <summary>Посмотреть цены по сезонам</summary>
+        <table>
+          <caption>Рубли за сутки, 2027 год</caption>
+          <thead><tr><th scope="col">Период</th><th scope="col" data-room="double">1–2</th><th scope="col" data-room="triple">3</th><th scope="col" data-room="family">4–5</th><th scope="col" data-room="apartment">до 6</th></tr></thead>
+          <tbody>
+            <tr data-from="2027-05-06" data-to="2027-05-21"><th scope="row">6–21 мая</th><td>2500</td><td>3500</td><td>н/д</td><td>н/д</td></tr>
+            <tr data-from="2027-05-22" data-to="2027-06-15"><th scope="row">22 мая – 15 июня</th><td>2000</td><td>3000</td><td>3500</td><td>5000</td></tr>
+            <tr data-from="2027-06-16" data-to="2027-06-30"><th scope="row">16–30 июня</th><td>2000</td><td>3500</td><td>3500</td><td>5000</td></tr>
+            <tr data-from="2027-07-01" data-to="2027-08-31"><th scope="row">Июль и август</th><td>4000</td><td>5000</td><td>6000</td><td>7000</td></tr>
+            <tr data-from="2027-09-01" data-to="2027-09-30"><th scope="row">Сентябрь</th><td>3000</td><td>3500</td><td>5000</td><td>5000</td></tr>
+            <tr data-from="2027-10-01" data-to="2027-12-31"><th scope="row">Октябрь – декабрь</th><td>3000</td><td>3500</td><td>3500</td><td>5000</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">В заголовке указана вместимость. «н/д» означает, что цена не опубликована. На ПриветТуре семейный вариант называется «Апартаменты на 4–5». Данные от 29 декабря 2026 года.</p>
+      </details>
+    </section>
 
-        <div class="reviews-grid">
-          <figure class="review-featured">
+    <section class="location section" id="location" aria-labelledby="locationTitle">
+      <div class="wrap location-grid">
+        <div>
+          <h2 id="locationTitle">Как добраться</h2>
+          <p class="address">Гагра, ул. Авидзба, 18А</p>
+          <p>От остановки «Осетинская улица» около 130 м, от вокзала Гагры примерно 1,1 км. Если едете на такси, назовите дом с буквой «А».</p>
+          <p>До моря около 500 м по данным Яндекс Карт. Путь пешком зависит от выхода к пляжу.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/" target="_blank" rel="noopener noreferrer">Яндекс Карты<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" id="saveCard" href="assets/karolina-address.jpg" download="Каролина-адрес.jpg"><svg aria-hidden="true"><use href="#download"/></svg>Сохранить адрес</a>
+          </div>
+          <p class="caption">На открытке есть карта и телефон. Их можно будет посмотреть без интернета.</p>
+        </div>
+        <div class="map-frame">
+          <img src="assets/map-gagra-800.webp" srcset="assets/map-gagra-800.webp 800w, assets/map-gagra-1520.webp 1520w" sizes="(min-width: 900px) 49vw, 90vw" width="1520" height="1000" alt="Карта района. Гостевой дом на улице Авидзба, 18А к востоку от берега" loading="lazy">
+          <span class="map-marker" aria-hidden="true">Каролина</span>
+          <a href="https://www.openstreetmap.org/copyright" class="credit" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviewTitle">
+      <div class="review-art"><img src="assets/hero-gagra-1280.webp" width="1280" height="720" loading="lazy" alt="Вечер на галечном берегу Гагры"></div>
+      <div class="review-copy">
+        <h2 id="reviewTitle">Отзывы гостей</h2>
+        <div class="stories" aria-live="polite">
+          <figure>
             <blockquote>«Кавказское гостеприимство сочетается с отличным расположением!»</blockquote>
-            <figcaption>
-              <span class="review-author">Ирина Рачковская</span>
-              <span class="review-source">Яндекс Карты, июль 2026</span>
-            </figcaption>
+            <figcaption>Ирина Рачковская, июль 2026<br><a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/reviews/" target="_blank" rel="noopener noreferrer">Яндекс Карты</a></figcaption>
           </figure>
-
-          <div class="review-list">
-            <figure class="review-item">
-              <blockquote>«Встретили радушно, всё рассказали, показали. Море в 5 минутах ходьбы, рынок в 6 минутах. Вернёмся ещё. Ёсик отличный хозяин».</blockquote>
-              <figcaption>
-                <span class="review-author">Кристина</span>
-                <span class="review-source">otdyh-abhazia.ru, июнь 2025</span>
-              </figcaption>
-            </figure>
-            <figure class="review-item">
-              <blockquote>«Понравилось, что можно готовить самому. Рынок рядом: свежие овощи и рыба. Парковка бесплатная».</blockquote>
-              <figcaption>
-                <span class="review-author">Артур</span>
-                <span class="review-source">otdyh-abhazia.ru, июнь 2024</span>
-              </figcaption>
-            </figure>
-            <figure class="review-item">
-              <blockquote>«Парковка во дворе. Встретили радушно, всё рассказали, показали. Номера отличные, всё очень понравилось».</blockquote>
-              <figcaption>
-                <span class="review-author">Татьяна</span>
-                <span class="review-source">otdyh-abhazia.ru, июнь 2025</span>
-              </figcaption>
-            </figure>
-          </div>
+          <figure>
+            <blockquote>«…готовили рыбу с рынка (он в 5 минутах ходьбы)».</blockquote>
+            <figcaption>Сергей и Ольга, август 2024<br><a href="https://privettur.ru/gagra/h_114616/#recall-221629" target="_blank" rel="noopener noreferrer">ПриветТур</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>«Наша дружная компания размещалась в трех прекрасных, уютных, комфортных номерах».</blockquote>
+            <figcaption>Наталья, сентябрь 2026<br><a href="https://privettur.ru/gagra/h_114616/#recall-307714" target="_blank" rel="noopener noreferrer">ПриветТур</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>«Понравилось, что можно готовить самому».</blockquote>
+            <figcaption>Артур, июнь 2024<br><a href="https://otdyh-abhazia.ru/gagra/gostevye-doma/gostevoj-dom-karolina-26303/#reviews" target="_blank" rel="noopener noreferrer">Отдых в Абхазии</a></figcaption>
+          </figure>
         </div>
-
-        <p class="reviews-footnote">Отзывы приведены с <a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/" target="_blank" rel="noopener noreferrer">Яндекс Карт</a> и <a href="https://otdyh-abhazia.ru/gagra/gostevye-doma/gostevoj-dom-karolina-26303/" target="_blank" rel="noopener noreferrer">otdyh-abhazia.ru</a>. Текст сокращён.</p>
+        <div class="arrows" id="reviewControls">
+          <button type="button" class="round prev" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="reviewCount">1 из 4</span>
+          <button type="button" class="round next" aria-label="Следующий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
       </div>
     </section>
 
-    <section class="section section-warm" id="booking" data-nav="booking" aria-labelledby="booking-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="booking-title">Напишите или позвоните хозяину</h2>
-          <p>Заполните форму, и сайт подготовит сообщение с датами. Его можно скопировать, отправить в SMS или обсудить по телефону. Бронь подтверждает хозяин.</p>
-        </div>
+    <section class="wrap section faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Перед поездкой</h2>
+      <div>
+        <details><summary>Во сколько заезд и выезд?</summary><p>Заезд с 14:00, выезд до 12:00. Если поезд приходит рано, спросите заранее, можно ли заселиться до обеда.</p></details>
+        <details><summary>Можно с детьми или питомцами?</summary><p>В доме принимают детей любого возраста. Укажите в сообщении возраст детей, чтобы обсудить спальные места. С животными не заселяют.</p></details>
+        <details><summary>Где оставить машину?</summary><p>Во дворе есть парковка. Напишите, сколько у вас машин, чтобы хозяин проверил, хватит ли места.</p></details>
+        <details><summary>Могут встретить на вокзале?</summary><p>Можно заранее договориться о платной встрече на вокзале или в аэропорту. Сообщите время прибытия и число пассажиров, чтобы узнать стоимость.</p></details>
+        <details><summary>Что уточнить для зимней поездки?</summary><p>Спросите, как отапливаются комната и ванная. В <a href="https://ostrovok.ru/hotel/abkhazia/gagra/mid13166322/guest_house_karolina/" target="_blank" rel="noopener noreferrer">январском отзыве на Островке</a> гостья отмечала, что в ванной было холодно.</p></details>
+      </div>
+    </section>
 
-        <div class="booking-grid">
-          <div class="booking-form-wrap">
-            <form id="bookingForm" novalidate aria-describedby="formNote">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="checkin">Заезд</label>
-                  <input class="input" type="date" id="checkin" name="checkin" required aria-describedby="checkin-error">
-                  <p class="field-error" id="checkin-error" hidden></p>
-                </div>
-                <div class="field">
-                  <label for="checkout">Выезд</label>
-                  <input class="input" type="date" id="checkout" name="checkout" required aria-describedby="checkout-error">
-                  <p class="field-error" id="checkout-error" hidden></p>
-                </div>
-                <div class="field">
-                  <label for="guests">Гостей</label>
-                  <select class="input" id="guests" name="guests" required>
-                    <option value="1">1 гость</option>
-                    <option value="2" selected>2 гостя</option>
-                    <option value="3">3 гостя</option>
-                    <option value="4">4 гостя</option>
-                    <option value="5">5 гостей</option>
-                    <option value="6">6 гостей</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="guestName">Имя</label>
-                  <input class="input" type="text" id="guestName" name="guestName" autocomplete="name" placeholder="Как к вам обращаться" required aria-describedby="guestName-error">
-                  <p class="field-error" id="guestName-error" hidden></p>
-                </div>
-                <div class="field field-full">
-                  <label for="comment">Комментарий <span class="field-optional">необязательно</span></label>
-                  <textarea class="input" id="comment" name="comment" rows="3" placeholder="Например, нужен ли трансфер или ранний заезд"></textarea>
-                </div>
-              </div>
-
-              <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Подготовить сообщение</button>
-              </div>
-              <p class="form-note" id="formNote">Сайт не отправляет заявку сам: он только готовит текст сообщения. Данные остаются в вашем браузере.</p>
-              <noscript>
-                <p class="form-note">Для формы нужен JavaScript. Позвоните по телефону <a href="tel:+79409911666">+7 (940) 991-16-66</a>.</p>
-              </noscript>
-            </form>
-
-            <section class="draft-panel" id="draftPanel" aria-labelledby="draft-title" tabindex="-1" hidden>
-              <h3 id="draft-title">Сообщение готово</h3>
-              <p class="draft-meta" id="draftMeta"></p>
-              <p class="draft-text" id="draftText"></p>
-              <div class="draft-actions">
-                <button class="btn btn-primary" type="button" id="copyDraft">Скопировать текст</button>
-                <a class="text-link" href="tel:+79409911666">Позвонить хозяину</a>
-                <a class="text-link" id="smsLink" href="sms:+79409911666">Открыть SMS</a>
-              </div>
-              <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-            </section>
+    <section class="booking section" id="booking" aria-labelledby="bookingTitle">
+      <div class="wrap booking-grid">
+        <div>
+          <h2 id="bookingTitle">Уточнить даты</h2>
+          <p>Напишите Ёсику или позвоните напрямую. Он проверит свободные номера, назовёт полную стоимость и условия предоплаты.</p>
+          <a class="big-phone" href="tel:+79409911666">+7 (940) 991-16-66</a>
+          <div class="actions">
+            <a class="text-link" href="https://wa.me/79409911666" target="_blank" rel="noopener noreferrer">WhatsApp<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="text-link" href="https://t.me/+79409911666" target="_blank" rel="noopener noreferrer">Telegram<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
-
-          <aside class="contact-panel" aria-label="Контактная информация">
-            <p class="contact-label">Связаться напрямую</p>
-            <a class="phone-link" href="tel:+79409911666">+7 (940) 991-16-66</a>
-            <p class="contact-hours">Ежедневно, круглосуточно</p>
-            <p class="contact-address">Гагра, улица Авидзба, 18А<br>Новая Гагра, Абхазия</p>
-
-            <div class="before-trip">
-              <h3>Перед поездкой</h3>
-              <p>Заезд после 14:00, выезд до 12:00. Оплата картой или наличными. Трансфер и экскурсии можно заказать заранее, стоимость уточняйте.</p>
-              <p class="winter-note">Если едете зимой, заранее уточните отопление номера: в отзывах упоминают, что в холодный сезон бывает прохладно.</p>
+        </div>
+        <div>
+          <form id="bookingForm" novalidate aria-describedby="formNote">
+            <div class="fields">
+              <div><label for="checkin">Заезд</label><input id="checkin" type="date" required aria-describedby="checkin-error"><p class="error" id="checkin-error" hidden></p></div>
+              <div><label for="checkout">Выезд</label><input id="checkout" type="date" required aria-describedby="checkout-error"><p class="error" id="checkout-error" hidden></p></div>
+              <div><label for="guests">Гостей</label><select id="guests">
+                <option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
+              </select></div>
+              <div><label for="guestName">Ваше имя</label><input type="text" id="guestName" autocomplete="given-name" required maxlength="80" aria-describedby="guestName-error"><p class="error" id="guestName-error" hidden></p></div>
+              <div class="full"><label for="roomType">Номер</label><select id="roomType">
+                <option value="">Помогите выбрать</option>
+                <option value="double">Двухместный</option><option value="triple">Трёхместный</option>
+                <option value="family">Семейный на 4–5 гостей</option><option value="apartment">Апартаменты до 6 гостей</option>
+              </select></div>
+              <div class="full estimate" role="status" aria-atomic="true" id="estimate"></div>
+              <div class="full"><label for="comment">Комментарий <span>необязательно</span></label>
+                <textarea id="comment" rows="2" maxlength="600" placeholder="Нужен первый этаж или встреча на вокзале?"></textarea>
+              </div>
             </div>
-          </aside>
+            <button type="submit" class="btn primary">Подготовить сообщение</button>
+            <p class="caption" id="formNote">Вы увидите текст до отправки. Даты закрепит хозяин после вашего обращения.</p>
+          </form>
+          <div id="draftPanel" hidden tabindex="-1" aria-labelledby="draftTitle" role="region">
+            <h3 id="draftTitle">Сообщение готово</h3>
+            <p id="draftMeta"></p>
+            <p id="draftText"></p>
+            <div class="actions">
+              <a id="whatsapp" class="btn primary" href="https://wa.me/79409911666" target="_blank" rel="noopener noreferrer">Открыть WhatsApp</a>
+              <button type="button" class="text-link" id="copyDraft">Скопировать</button>
+              <a class="text-link" id="smsLink" href="sms:+79409911666">Открыть SMS</a>
+            </div>
+            <p class="caption" id="copyStatus" role="status"></p>
+          </div>
+          <noscript>Для черновика нужен JavaScript. Вы можете сразу написать или позвонить по номеру выше.</noscript>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a class="brand footer-brand" href="#top" aria-label="Гостевой дом Каролина, в начало">
-            <span class="brand-name">Каролина</span>
-            <span class="brand-sub">гостевой дом<br>Новая Гагра</span>
-          </a>
-          <p class="footer-note">Море близко. Дом как у своих.</p>
-        </div>
-        <div class="footer-contact">
-          <a href="tel:+79409911666">+7 (940) 991-16-66</a>
-          <p>Гагра, улица Авидзба, 18А<br>Новая Гагра, Абхазия</p>
-        </div>
-      </div>
-      <div class="footer-credits">
-        <p>Фото заката: <a href="https://commons.wikimedia.org/wiki/File:Georgia,_Abkhasia,_Gagra_-_%D0%9F%D0%BB%D1%8F%D0%B6_(%D0%93%D0%B0%D0%B3%D1%80%D0%B0)_WMID4615364.jpg" target="_blank" rel="noopener noreferrer">serbel73 / Wikimedia Commons, CC BY-SA 3.0</a>, кадрировано.</p>
-        <p>Фото берега: <a href="https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%BC%D0%BE%D1%80%D0%B5_%D0%90%D0%B1%D1%85%D0%B0%D0%B7%D0%B8%D1%8F.jpg" target="_blank" rel="noopener noreferrer">Avobukhov / Wikimedia Commons, CC BY 4.0</a>.</p>
-        <p>Фото интерьеров: <a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/" target="_blank" rel="noopener noreferrer">Ёсик Т. / Яндекс Карты</a>.</p>
-        <p>Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>.</p>
-        <p>© 2026 Гостевой дом «Каролина».</p>
-      </div>
+  <footer class="footer wrap">
+    <div class="footer-row">
+      <a class="brand" href="#top" aria-label="Каролина, в начало"><svg aria-hidden="true"><use href="#sun"/></svg>Каролина</a>
+      <p>Абхазия, Гагра, ул. Авидзба, 18А</p>
+      <a class="text-link" href="#top">В начало страницы</a>
     </div>
+    <details>
+      <summary>Об открытке, фотографиях и источниках</summary>
+      <p>Обложка нарисована с помощью ИИ по мотивам <a href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">фасада и двора</a>. Вид на побережье условный. Интерьеры снял Ёсик Т. в июне 2025 года, <a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/gallery/" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>.</p>
+      <p>Фото заката в Гагре © <a href="https://commons.wikimedia.org/wiki/File:Georgia,_Abkhasia,_Gagra_-_Пляж_(Гагра)_WMID4615364.jpg" target="_blank" rel="noopener noreferrer">serbel73, Wikimedia Commons</a>. Кадрировано. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
+      <p>Условия проживания и связи взяты из <a href="https://www.idisuda.ru/fullinfo.php?n=15475" target="_blank" rel="noopener noreferrer">ИдиСюда</a> и <a href="https://privettur.ru/gagra/h_114616/" target="_blank" rel="noopener noreferrer">ПриветТура</a>. В отзывах приведены фрагменты. Данные проверены 29 декабря 2026 года.</p>
+    </details>
   </footer>
 
-  <dialog class="gallery-dialog" id="galleryDialog" aria-labelledby="galleryTitle">
+  <dialog id="galleryDialog" aria-label="Фотографии гостевого дома">
     <div class="gallery-shell">
-      <div class="gallery-top">
-        <h2 id="galleryTitle">Фото гостевого дома</h2>
-        <button class="gallery-close" type="button" data-gallery-close>Закрыть</button>
+      <div class="gallery-head"><span id="galleryCounter"></span>
+        <button type="button" class="round" data-gallery-close aria-label="Закрыть галерею" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
       </div>
-      <figure class="gallery-figure">
-        <img class="gallery-image" id="galleryImage" alt="Фото гостевого дома «Каролина»" width="1024" height="766">
-        <figcaption class="gallery-caption" id="galleryCaption"></figcaption>
-      </figure>
+      <div class="stage">
+        <img id="galleryImage" width="1024" height="768" alt="">
+        <p id="galleryState" role="status"></p>
+      </div>
       <div class="gallery-controls">
-        <button class="gallery-arrow" type="button" id="galleryPrev" aria-label="Предыдущее фото">←</button>
-        <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 11</span>
-        <button class="gallery-arrow" type="button" id="galleryNext" aria-label="Следующее фото">→</button>
+        <button type="button" class="round prev" id="galleryPrev" aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p id="galleryCaption" aria-live="polite"></p>
+        <button type="button" class="round" id="galleryNext" aria-label="Следующее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </div>
   </dialog>
-
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    "name": "Гостевой дом Каролина",
-    "description": "Гостевой дом во второй линии от моря в Новой Гагре: номера с кондиционером, общая кухня, парковка во дворе.",
-    "telephone": "+7-940-991-16-66",
-    "priceRange": "3000-8000 RUB",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "улица Авидзба, 18А",
-      "addressLocality": "Гагра",
-      "addressRegion": "Новая Гагра",
-      "addressCountry": "Абхазия"
-    },
-    "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Кондиционер", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Бесплатный Wi-Fi", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Парковка", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Общая кухня", "value": true }
-    ]
-  }
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "name": "Гостевой дом Каролина",
+      "description": "Гостевой дом в Новой Гагре с общей кухней и парковкой во дворе.",
+      "telephone": "+79409911666",
+      "address": {"@type":"PostalAddress","streetAddress":"улица Авидзба, 18А","addressLocality":"Гагра"},
+      "geo": {"@type":"GeoCoordinates","latitude":43.26847,"longitude":40.272434},
+      "checkinTime": "14:00",
+      "checkoutTime": "12:00",
+      "petsAllowed": false,
+      "amenityFeature": [
+        {"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},
+        {"@type":"LocationFeatureSpecification","name":"Парковка","value":true},
+        {"@type":"LocationFeatureSpecification","name":"Общая кухня","value":true}
+      ]
+    }
   </script>
 </body>
 </html>

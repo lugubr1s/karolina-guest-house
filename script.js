@@ -1,492 +1,409 @@
 (() => {
   "use strict";
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const nav = document.getElementById("siteNav");
-  const navList = document.getElementById("navList");
-  const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
-  const sections = Array.from(document.querySelectorAll("[data-nav]"));
+  const byId = (id) => document.getElementById(id);
+  const small = matchMedia("(max-width: 820px)");
+  const header = byId("siteNav");
+  const navigation = byId("navList");
+  const menu = document.querySelector(".menu-button");
+  const links = Array.from(navigation.querySelectorAll("a"));
+  const sections = links.map((link) => document.querySelector(link.hash));
 
-  /* Current section in the tab bar */
-  let currentSection = navLinks.find((link) => link.classList.contains("is-active"))?.dataset.navLink || null;
+  if (location.protocol === "file:") {
+    const card = byId("saveCard");
+    card.removeAttribute("download");
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.lastChild.textContent = "Открыть открытку";
+  }
 
-  const keepActiveLinkVisible = (activeLink) => {
-    if (!navList || !activeLink) return;
-    const overflow = navList.scrollWidth - navList.clientWidth;
-    if (overflow <= 1) return;
-
-    const listRect = navList.getBoundingClientRect();
-    const linkRect = activeLink.getBoundingClientRect();
-    const target = navList.scrollLeft + (linkRect.left - listRect.left) - (listRect.width - linkRect.width) / 2;
-    const left = Math.min(Math.max(target, 0), overflow);
-    navList.scrollTo({ left, behavior: reduceMotion.matches ? "auto" : "smooth" });
-  };
-
-  const setActiveSection = (sectionName) => {
-    if (!sectionName || sectionName === currentSection) return;
-    currentSection = sectionName;
-    let activeLink = null;
-
-    navLinks.forEach((link) => {
-      const isActive = link.dataset.navLink === sectionName;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "location");
-        activeLink = link;
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-
-    keepActiveLinkVisible(activeLink);
-  };
-
-  if ("IntersectionObserver" in window && sections.length) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.dataset.nav);
-          }
-        });
-      },
-      { rootMargin: "-38% 0px -57% 0px", threshold: 0 }
+  function setMenu(open) {
+    if (open === navigation.classList.contains("open")) return;
+    menu.setAttribute("aria-expanded", String(open));
+    navigation.classList.toggle("open", open);
+    markSection();
+  }
+  menu.addEventListener("click", () => {
+    const open = !navigation.classList.contains("open");
+    setMenu(open);
+    if (open) links[0].focus({ preventScroll: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) setMenu(false);
+  });
+  header.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navigation.classList.contains("open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  function markSection() {
+    header.classList.toggle("is-solid", window.scrollY > 10 || navigation.classList.contains("open"));
+    const current = sections.findLastIndex((section) =>
+      section.getBoundingClientRect().top < header.offsetHeight + innerHeight * 0.27
     );
-
-    sections.forEach((section) => sectionObserver.observe(section));
-  }
-
-  /* Navigation becomes solid after the hero */
-  const heroSentinel = document.querySelector(".hero-sentinel");
-  if (nav && heroSentinel) {
-    const syncNavSurface = () => {
-      const pastHero = heroSentinel.getBoundingClientRect().top < 0;
-      nav.classList.toggle("is-solid", pastHero);
-    };
-
-    syncNavSurface();
-
-    if ("IntersectionObserver" in window) {
-      const sentinelObserver = new IntersectionObserver(() => {
-        syncNavSurface();
-      });
-      sentinelObserver.observe(heroSentinel);
-    }
-
-    window.addEventListener("resize", syncNavSurface, { passive: true });
-  }
-
-  /* Photo gallery */
-  const photos = [
-    {
-      slug: "room-kitchenette",
-      widths: [800, 1024],
-      width: 1024,
-      height: 766,
-      caption: "Номер с кухонной зоной",
-      alt: "Номер с двуспальной кроватью, телевизором и кухонной зоной"
-    },
-    {
-      slug: "dining-room",
-      widths: [640, 768],
-      width: 768,
-      height: 1024,
-      caption: "Столовая зона в номере",
-      alt: "Номер с обеденным столом у окна и двуспальной кроватью"
-    },
-    {
-      slug: "kitchen",
-      widths: [640, 768],
-      width: 768,
-      height: 1024,
-      caption: "Кухня с холодильником и микроволновкой",
-      alt: "Кухня с холодильником, микроволновкой и шкафами"
-    },
-    {
-      slug: "double-room",
-      widths: [640, 768],
-      width: 768,
-      height: 1024,
-      caption: "Двуспальная кровать в номере с деревянной стеной",
-      alt: "Двуспальная кровать в номере с деревянной стеной и кондиционером"
-    },
-    {
-      slug: "family-room",
-      widths: [800, 1024],
-      width: 1024,
-      height: 768,
-      caption: "Просторный номер с двумя кроватями",
-      alt: "Просторный номер с двумя кроватями, кондиционером и окном"
-    },
-    {
-      slug: "kitchen-dining",
-      widths: [800, 1024],
-      width: 1024,
-      height: 768,
-      caption: "Кухня-столовая с диваном",
-      alt: "Кухня-столовая с диваном и обеденным столом"
-    },
-    {
-      slug: "house-atrium",
-      widths: [800, 1024],
-      width: 1024,
-      height: 768,
-      caption: "Внутренний холл с лестницей и коваными перилами",
-      alt: "Внутренний холл гостевого дома с лестницей и коваными перилами"
-    },
-    {
-      slug: "laundry",
-      widths: [800, 1024],
-      width: 1024,
-      height: 768,
-      caption: "Зона стирки со стиральной машиной",
-      alt: "Прачечная зона со стиральной машиной и сушилкой для белья"
-    },
-    {
-      slug: "room-dining",
-      widths: [640, 768],
-      width: 768,
-      height: 1024,
-      caption: "Номер с обеденным столом",
-      alt: "Номер с обеденным столом, телевизором и кондиционером"
-    },
-    {
-      slug: "family-room-2",
-      widths: [800, 1024],
-      width: 1024,
-      height: 768,
-      caption: "Номер с диваном и двумя кроватями",
-      alt: "Номер с диваном, двумя кроватями и обеденным столом"
-    },
-    {
-      slug: "four-bed-room",
-      widths: [800, 1024],
-      width: 1024,
-      height: 768,
-      caption: "Номер с диваном, двумя кроватями и телевизором",
-      alt: "Номер с двумя кроватями, диваном и телевизором"
-    }
-  ];
-
-  const galleryDialog = document.getElementById("galleryDialog");
-  const galleryImage = document.getElementById("galleryImage");
-  const galleryCaption = document.getElementById("galleryCaption");
-  const galleryCounter = document.getElementById("galleryCounter");
-  const galleryPrev = document.getElementById("galleryPrev");
-  const galleryNext = document.getElementById("galleryNext");
-  let galleryIndex = 0;
-
-  const renderGallery = () => {
-    const photo = photos[galleryIndex];
-    if (!photo || !galleryImage) return;
-
-    const largestWidth = photo.widths[photo.widths.length - 1];
-    galleryImage.src = `assets/photos/${photo.slug}-${largestWidth}.webp`;
-    galleryImage.alt = photo.alt;
-    galleryImage.width = photo.width;
-    galleryImage.height = photo.height;
-    if (galleryCaption) galleryCaption.textContent = photo.caption;
-    if (galleryCounter) galleryCounter.textContent = `${galleryIndex + 1} / ${photos.length}`;
-  };
-
-  const showGalleryPhoto = (index) => {
-    galleryIndex = (index + photos.length) % photos.length;
-    renderGallery();
-  };
-
-  const openGallery = (index) => {
-    if (!galleryDialog) return;
-    showGalleryPhoto(index);
-    if (typeof galleryDialog.showModal === "function") {
-      galleryDialog.showModal();
-      document.body.classList.add("dialog-open");
-    }
-  };
-
-  document.querySelectorAll("[data-gallery]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const index = Number(trigger.dataset.gallery);
-      openGallery(Number.isFinite(index) ? index : 0);
+    links.forEach((link, index) => {
+      link.classList.toggle("is-active", index === current);
+      if (index === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
+  }
+  window.addEventListener("scroll", markSection, { passive: true });
+  window.addEventListener("resize", markSection);
+  markSection();
+
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  const toggleTheme = byId("themeToggle");
+  let themePreference;
+  try { themePreference = localStorage.getItem("karolina-theme"); } catch {}
+  function setTheme() {
+    const dark = themePreference ? themePreference === "dark" : systemTheme.matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    byId("nightScene").media = dark ? "all" : "not all";
+    toggleTheme.title = dark ? "Включить светлую тему" : "Включить тёмную тему";
+    toggleTheme.setAttribute("aria-label", toggleTheme.title);
+    document.querySelector("meta[name=theme-color]").content = dark ? "#01262b" : "#fceed8";
+  }
+  setTheme();
+  systemTheme.addEventListener("change", setTheme);
+  toggleTheme.addEventListener("click", () => {
+    themePreference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("karolina-theme", themePreference); } catch {}
+    setTheme();
   });
 
-  if (galleryDialog) {
-    galleryDialog.querySelectorAll("[data-gallery-close]").forEach((button) => {
-      button.addEventListener("click", () => galleryDialog.close());
-    });
+  const images = {
+    hall: ["house-atrium-1024", "Лестница и открытая галерея"],
+    kitchen: ["kitchen-768", "Кухонный уголок с микроволновой печью"],
+    laundry: ["laundry-1024", "Стиральная машина и сушилка в общей зоне"],
+    double: ["double-room-768", "Двуспальная кровать у окна"],
+    triple: ["room-kitchenette-1024", "Трёхместный номер с холодильником и телевизором"],
+    family: ["family-room-2-1024", "Семейный номер с диваном и обеденным столом"],
+    beds: ["four-bed-room-1024", "Спальные места в семейном номере"],
+    dining: ["dining-room-768", "Стол у окна и шкаф"],
+    window: ["room-dining-768", "Столик у окна в комнате с двумя кроватями"],
+    table: ["apartment-table-1024", "Обеденный стол, кухня и диван в апартаментах"],
+    doors: ["apartment-doors-1024", "Вид из столовой в две комнаты"],
+    bedroom: ["family-room-1024", "Спальня с двумя кроватями в апартаментах"],
+    sofa: ["kitchen-dining-1024", "Кухня с диваном и микроволновой печью"],
+    shower: ["shower-768", "Один из санузлов дома с душем и бойлером"]
+  };
+  const allPhotos = Object.keys(images);
+  const sets = {
+    double: ["double"],
+    triple: ["triple"],
+    family: ["family", "beds", "kitchen", "dining", "window"],
+    apartment: ["table", "doors", "bedroom", "sofa"]
+  };
 
-    if (galleryPrev) {
-      galleryPrev.addEventListener("click", () => showGalleryPhoto(galleryIndex - 1));
-    }
-
-    if (galleryNext) {
-      galleryNext.addEventListener("click", () => showGalleryPhoto(galleryIndex + 1));
-    }
-
-    galleryDialog.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        showGalleryPhoto(galleryIndex - 1);
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        showGalleryPhoto(galleryIndex + 1);
-      }
-    });
-
-    galleryDialog.addEventListener("click", (event) => {
-      if (event.target === galleryDialog) galleryDialog.close();
-    });
-
-    galleryDialog.addEventListener("close", () => {
-      document.body.classList.remove("dialog-open");
+  function setImage(img, key) {
+    const [file, description] = images[key];
+    img.alt = description;
+    img.src = "assets/photos/" + file + ".webp";
+  }
+  const dialog = byId("galleryDialog");
+  const galleryImage = byId("galleryImage");
+  const galleryState = byId("galleryState");
+  let album = allPhotos;
+  let position = 0;
+  function showPhoto(index) {
+    position = (index + album.length) % album.length;
+    galleryState.textContent = "Загружаем фото…";
+    setImage(galleryImage, album[position]);
+    byId("galleryCounter").textContent = (position + 1) + " из " + album.length;
+    byId("galleryCaption").textContent = galleryImage.alt;
+    byId("galleryNext").hidden = byId("galleryPrev").hidden = album.length === 1;
+  }
+  galleryImage.addEventListener("load", () => { galleryState.textContent = ""; });
+  galleryImage.addEventListener("error", () => {
+    galleryState.textContent = "Не удалось открыть фото. Попробуйте другой снимок.";
+  });
+  function openGallery(event, keys, index) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    event.preventDefault();
+    album = keys;
+    showPhoto(index);
+    dialog.showModal();
+  }
+  document.querySelectorAll("[data-gallery]").forEach((link) => {
+    link.addEventListener("click", (event) => openGallery(event, allPhotos, Number(link.dataset.gallery)));
+  });
+  byId("galleryPrev").addEventListener("click", () => showPhoto(position - 1));
+  byId("galleryNext").addEventListener("click", () => showPhoto(position + 1));
+  dialog.querySelector("[data-gallery-close]").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (album.length < 2) return;
+    if (event.key === "ArrowLeft") showPhoto(position - 1);
+    if (event.key === "ArrowRight") showPhoto(position + 1);
+  });
+  function onSwipe(element, move) {
+    let origin;
+    element.addEventListener("touchstart", (event) => {
+      origin = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    element.addEventListener("touchend", (event) => {
+      if (!origin || event.touches.length) return;
+      const dx = event.changedTouches[0].clientX - origin.clientX;
+      const dy = event.changedTouches[0].clientY - origin.clientY;
+      if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+      origin = null;
     });
   }
+  onSwipe(dialog.querySelector(".stage"), (step) => {
+    if (album.length > 1) showPhoto(position + step);
+  });
 
-  /* Booking draft: local-only message builder, nothing is sent to a server */
-  const form = document.getElementById("bookingForm");
-  if (form) {
-    const checkin = document.getElementById("checkin");
-    const checkout = document.getElementById("checkout");
-    const guests = document.getElementById("guests");
-    const guestName = document.getElementById("guestName");
-    const comment = document.getElementById("comment");
-    const checkinError = document.getElementById("checkin-error");
-    const checkoutError = document.getElementById("checkout-error");
-    const guestNameError = document.getElementById("guestName-error");
-    const draftPanel = document.getElementById("draftPanel");
-    const draftMeta = document.getElementById("draftMeta");
-    const draftText = document.getElementById("draftText");
-    const copyDraft = document.getElementById("copyDraft");
-    const copyStatus = document.getElementById("copyStatus");
-    const smsLink = document.getElementById("smsLink");
+  const filter = byId("partySize");
+  const rooms = Array.from(document.querySelectorAll(".room"));
+  const visual = document.querySelector(".room-visual");
+  const thumbs = byId("roomThumbs");
+  const cover = byId("roomCover");
+  const roomImage = byId("roomImage");
+  const guests = byId("guests");
+  const roomType = byId("roomType");
+  let roomSet;
+  let photoIndex;
 
-    const phone = "+79409911666";
-    let draftMessage = "";
-
-    const toIsoDate = (date) => date.toISOString().slice(0, 10);
-    const today = new Date();
-    const todayIso = toIsoDate(new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())));
-
-    const parseIsoDate = (value) => {
-      const [year, month, day] = value.split("-").map(Number);
-      return new Date(Date.UTC(year, month - 1, day));
-    };
-
-    const addDays = (value, days) => {
-      const date = parseIsoDate(value);
-      date.setUTCDate(date.getUTCDate() + days);
-      return toIsoDate(date);
-    };
-
-    const formatDate = (value) => {
-      const [year, month, day] = value.split("-");
-      return `${day}.${month}.${year}`;
-    };
-
-    const plural = (value, one, few, many) => {
-      const mod10 = value % 10;
-      const mod100 = value % 100;
-      if (mod10 === 1 && mod100 !== 11) return one;
-      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
-      return many;
-    };
-
-    const setError = (input, errorElement, message) => {
-      if (!input || !errorElement) return;
-      input.setAttribute("aria-invalid", "true");
-      errorElement.textContent = message;
-      errorElement.hidden = false;
-    };
-
-    const clearError = (input, errorElement) => {
-      if (!input || !errorElement) return;
-      input.removeAttribute("aria-invalid");
-      errorElement.textContent = "";
-      errorElement.hidden = true;
-    };
-
-    const clearAllErrors = () => {
-      clearError(checkin, checkinError);
-      clearError(checkout, checkoutError);
-      clearError(guestName, guestNameError);
-    };
-
-    const hideDraft = () => {
-      if (!draftPanel) return;
-      draftPanel.hidden = true;
-      if (copyStatus) copyStatus.textContent = "";
-    };
-
-    const syncCheckoutRange = () => {
-      if (!checkin || !checkout) return;
-      const minimum = checkin.value ? addDays(checkin.value, 1) : todayIso;
-      checkout.min = minimum;
-      if (checkout.value && checkout.value < minimum) checkout.value = "";
-    };
-
-    if (checkin) checkin.min = todayIso;
-    if (checkout) checkout.min = todayIso;
-
-    if (checkin) {
-      checkin.addEventListener("change", () => {
-        syncCheckoutRange();
-        clearError(checkin, checkinError);
-        clearError(checkout, checkoutError);
-        hideDraft();
-      });
-      checkin.addEventListener("input", () => {
-        clearError(checkin, checkinError);
-        hideDraft();
+  function selectPhoto(index) {
+    photoIndex = index;
+    setImage(roomImage, roomSet[index]);
+    cover.href = roomImage.src;
+    byId("roomCaption").textContent = roomImage.alt;
+    byId("roomImageCount").textContent = roomSet.length > 1
+      ? (index + 1) + " из " + roomSet.length
+      : "Увеличить фото";
+    Array.from(thumbs.children).forEach((button, i) =>
+      button.setAttribute("aria-pressed", String(i === index))
+    );
+  }
+  function setRoom(room) {
+    rooms.forEach((item) => { item.open = room === item; });
+    if (small.matches && room) room.querySelector(".room-detail").prepend(visual);
+    else document.querySelector(".room-browser").prepend(visual);
+    visual.hidden = !room && small.matches;
+    roomSet = room ? sets[room.dataset.type] : allPhotos;
+    thumbs.replaceChildren();
+    if (room && roomSet.length > 1) {
+      roomSet.forEach((key, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        const img = new Image(84, 66);
+        img.loading = "lazy";
+        setImage(img, key);
+        button.setAttribute("aria-label", img.alt);
+        button.append(img);
+        button.addEventListener("click", () => selectPhoto(i));
+        thumbs.append(button);
       });
     }
-
-    if (checkout) {
-      checkout.addEventListener("input", () => {
-        clearError(checkout, checkoutError);
-        hideDraft();
-      });
-      checkout.addEventListener("change", () => {
-        clearError(checkout, checkoutError);
-        hideDraft();
-      });
-    }
-
-    if (guestName) {
-      guestName.addEventListener("input", () => {
-        clearError(guestName, guestNameError);
-        hideDraft();
-      });
-    }
-
-    if (comment) {
-      comment.addEventListener("input", hideDraft);
-    }
-
-    if (guests) {
-      guests.addEventListener("change", hideDraft);
-    }
-
-    const validate = () => {
-      clearAllErrors();
-      let firstInvalid = null;
-
-      if (!checkin || !checkin.value) {
-        setError(checkin, checkinError, "Выберите дату заезда.");
-        firstInvalid = firstInvalid || checkin;
-      } else if (checkin.value < todayIso) {
-        setError(checkin, checkinError, "Дата заезда не может быть в прошлом.");
-        firstInvalid = firstInvalid || checkin;
-      }
-
-      if (!checkout || !checkout.value) {
-        setError(checkout, checkoutError, "Выберите дату выезда.");
-        firstInvalid = firstInvalid || checkout;
-      } else if (checkin && checkin.value && checkout.value <= checkin.value) {
-        setError(checkout, checkoutError, "Дата выезда должна быть позже даты заезда.");
-        firstInvalid = firstInvalid || checkout;
-      }
-
-      if (!guestName || !guestName.value.trim()) {
-        setError(guestName, guestNameError, "Укажите имя, чтобы хозяин знал, к кому обращаться.");
-        firstInvalid = firstInvalid || guestName;
-      }
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return false;
-      }
-      return true;
-    };
-
-    const buildDraft = () => {
-      if (!checkin || !checkout || !guests || !guestName || !draftPanel || !draftMeta || !draftText) return;
-
-      const nights = Math.round((parseIsoDate(checkout.value) - parseIsoDate(checkin.value)) / 86400000);
-      const guestCount = Number(guests.value);
-      const cleanName = guestName.value.trim();
-      const cleanComment = comment ? comment.value.trim() : "";
-
-      const lines = [
-        "Здравствуйте! Хочу уточнить бронирование в гостевом доме «Каролина».",
-        `Заезд: ${formatDate(checkin.value)}`,
-        `Выезд: ${formatDate(checkout.value)}`,
-        `Гостей: ${guestCount}`,
-        `Ночей: ${nights}`,
-        `Имя: ${cleanName}`
-      ];
-
-      if (cleanComment) lines.push(`Комментарий: ${cleanComment}`);
-
-      draftMessage = lines.join("\n");
-      draftMeta.textContent = `${nights} ${plural(nights, "ночь", "ночи", "ночей")}, ${guestCount} ${plural(guestCount, "гость", "гостя", "гостей")}`;
-      draftText.textContent = draftMessage;
-
-      if (smsLink) {
-        smsLink.href = `sms:${phone}?body=${encodeURIComponent(draftMessage)}`;
-      }
-
-      if (copyStatus) copyStatus.textContent = "";
-      draftPanel.hidden = false;
-      draftPanel.focus({ preventScroll: true });
-      draftPanel.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
-    };
-
-    form.addEventListener("submit", (event) => {
+    selectPhoto(0);
+  }
+  cover.addEventListener("click", (event) => openGallery(event, roomSet, photoIndex));
+  roomImage.addEventListener("error", () => {
+    byId("roomCaption").textContent = "Не удалось загрузить фото. Посмотрите альбом на ИдиСюда.";
+  });
+  small.addEventListener("change", () => {
+    setMenu(false);
+    setRoom(rooms.find((room) => room.open));
+  });
+  rooms.forEach((room) => {
+    const summary = room.querySelector("summary");
+    summary.addEventListener("click", (event) => {
       event.preventDefault();
-      hideDraft();
-      if (!validate()) return;
-      buildDraft();
+      setRoom(room.open ? null : room);
+      if (summary.getBoundingClientRect().top < header.offsetHeight || small.matches) {
+        summary.scrollIntoView({ block: "start" });
+      }
     });
+    room.querySelector(".choose").addEventListener("click", () => {
+      roomType.value = room.dataset.type;
+      guests.value = filter.value !== "0" ? filter.value : { double:"2", triple:"3", family:"4", apartment:"6" }[roomType.value];
+      updateCapacity();
+      updateEstimate();
+      hideDraft();
+    });
+  });
+  function filterRooms() {
+    const count = Number(filter.value);
+    for (const room of rooms) {
+      room.hidden = count > 0 && (count < Number(room.dataset.min) || count > Number(room.dataset.max));
+    }
+    const visible = rooms.filter((room) => !room.hidden);
+    setRoom(visible.find((room) => room.open) || visible[0]);
+    byId("filterStatus").textContent = "Подходящих вариантов: " + visible.length;
+  }
+  filter.addEventListener("change", filterRooms);
+  filterRooms();
 
-    const copyTextToClipboard = async (text) => {
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (error) {
-          /* fall through to the older clipboard path */
-        }
+  const stories = Array.from(document.querySelectorAll(".stories figure"));
+  let review = 0;
+  function turnReview(step) {
+    review = (review + step + stories.length) % stories.length;
+    stories.forEach((figure, i) => {
+      figure.setAttribute("aria-hidden", String(i !== review));
+      figure.inert = i !== review;
+    });
+    byId("reviewCount").textContent = (review + 1) + " из " + stories.length;
+  }
+  turnReview(0);
+  document.querySelector("#reviewControls .prev").addEventListener("click", () => turnReview(-1));
+  document.querySelector("#reviewControls .next").addEventListener("click", () => turnReview(1));
+  onSwipe(document.querySelector(".stories"), turnReview);
+
+
+  const form = byId("bookingForm");
+  const checkin = byId("checkin");
+  const checkout = byId("checkout");
+  const guestName = byId("guestName");
+  const panel = byId("draftPanel");
+  const draft = byId("draftText");
+  const copied = byId("copyStatus");
+  const estimate = byId("estimate");
+  const day = 86400000;
+  function hideDraft() {
+    panel.hidden = true;
+    copied.textContent = "";
+  }
+  function today() {
+    const date = new Date();
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")].join("-");
+  }
+  function updateDates() {
+    checkin.min = today();
+    const first = checkin.valueAsNumber >= Date.parse(checkin.min) ? checkin.valueAsNumber : Date.parse(checkin.min);
+    const next = new Date(first + day);
+    checkout.min = Number.isFinite(next.getTime()) ? next.toISOString().split("T")[0].replace(/^\+0*/, "") : "";
+  }
+  function setError(field, message = "") {
+    const feedback = byId(field.id + "-error");
+    feedback.hidden = !message;
+    feedback.textContent = message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+  function plural(count, forms) {
+    if (count % 100 < 11 || count % 100 > 14) {
+      if (count % 10 === 1) return forms[0];
+      if ([2, 3, 4].includes(count % 10)) return forms[1];
+    }
+    return forms[2];
+  }
+  function format(field) {
+    return field.value.split("-").reverse().join(".");
+  }
+
+  // Both inputs and ISO table dates use UTC midnight. Departure is not a billable night.
+  function updateEstimate() {
+    estimate.replaceChildren();
+    const start = checkin.valueAsNumber;
+    const end = checkout.valueAsNumber;
+    if (!(end > start && start >= Date.parse(checkin.min))) return;
+    const nights = (end - start) / day;
+    const duration = nights + " " + plural(nights, ["ночь", "ночи", "ночей"]);
+    if (!roomType.value) {
+      estimate.textContent = "Срок проживания: " + duration + ". Выберите номер, чтобы узнать примерную стоимость.";
+      return;
+    }
+    const column = document.querySelector(`#prices th[data-room="${roomType.value}"]`).cellIndex;
+    let total = 0;
+    let priced = 0;
+    for (const row of document.querySelectorAll("#prices tbody tr")) {
+      const from = Math.max(start, Date.parse(row.dataset.from));
+      const until = Math.min(end, Date.parse(row.dataset.to) + day);
+      const rate = Number(row.cells[column].textContent);
+      if (until > from && rate > 0) {
+        const count = (until - from) / day;
+        priced += count;
+        total += count * rate;
       }
-
-      const helper = document.createElement("textarea");
-      helper.value = text;
-      helper.setAttribute("readonly", "");
-      helper.style.position = "fixed";
-      helper.style.top = "-1000px";
-      helper.style.left = "-1000px";
-      document.body.appendChild(helper);
-      helper.select();
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch (error) {
-        copied = false;
-      }
-      helper.remove();
-      return copied;
-    };
-
-    if (copyDraft) {
-      copyDraft.addEventListener("click", async () => {
-        if (!draftMessage) return;
-        copyDraft.disabled = true;
-        const copied = await copyTextToClipboard(draftMessage);
-        copyDraft.disabled = false;
-
-        if (copyStatus) {
-          copyStatus.textContent = copied
-            ? "Текст скопирован. Его можно вставить в SMS или мессенджер."
-            : "Не удалось скопировать автоматически. Выделите текст сообщения вручную.";
-        }
-
-        if (copied) {
-          copyDraft.textContent = "Скопировано";
-          window.setTimeout(() => {
-            copyDraft.textContent = "Скопировать текст";
-          }, 1800);
-        }
-      });
+    }
+    if (priced !== nights) {
+      estimate.textContent = "Срок проживания: " + duration + ". В таблице нет цен на весь срок. Уточните сумму у хозяина.";
+      return;
+    }
+    const heading = document.createElement("strong");
+    heading.textContent = "Около " + total.toLocaleString("ru-RU") + " ₽ за " + nights + " " +
+      plural(nights, ["ночь", "ночи", "ночей"]);
+    estimate.append(heading, "По ценам ПриветТура за номер, без доплат за дополнительные места. Итоговую сумму подтвердит хозяин.");
+  }
+  updateDates();
+  form.addEventListener("input", (event) => {
+    hideDraft();
+    if (event.target.hasAttribute("aria-invalid")) setError(event.target);
+  });
+  checkin.addEventListener("change", updateDates);
+  function updateCapacity() {
+    for (const room of rooms) {
+      const option = roomType.querySelector(`option[value="${room.dataset.type}"]`);
+      option.disabled = Number(guests.value) > Number(room.dataset.max);
+      if (option.disabled && option.selected) roomType.value = "";
     }
   }
+  form.addEventListener("change", (event) => {
+    hideDraft();
+    if (event.target === guests) updateCapacity();
+    if (event.target.matches("select, input[type=date]")) updateEstimate();
+  });
+  updateCapacity();
+  updateEstimate();
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    hideDraft();
+    updateDates();
+    updateEstimate();
+    setError(checkin, !checkin.value ? "Выберите дату заезда." :
+      checkin.valueAsNumber < Date.parse(checkin.min) ? "Выберите сегодняшнюю или будущую дату." : "");
+    setError(checkout, !checkout.value ? "Выберите дату выезда." :
+      checkout.valueAsNumber <= checkin.valueAsNumber ? "Выезд должен быть позже заезда." : "");
+    setError(guestName, guestName.value.trim() ? "" : "Укажите, как к вам обращаться.");
+    const invalid = form.querySelector("[aria-invalid=true]");
+    if (invalid) {
+      invalid.focus();
+      return;
+    }
+
+    const nights = (checkout.valueAsNumber - checkin.valueAsNumber) / day;
+    const duration = nights + " " + plural(nights, ["ночь", "ночи", "ночей"]);
+    const party = guests.selectedOptions[0].textContent;
+    const comment = byId("comment").value.trim();
+    const message = [
+      "Ёсик, здравствуйте! Меня зовут " + guestName.value.trim() + ".",
+      "Планируем поездку в «Каролину» с " + format(checkin) + " по " + format(checkout) + ".",
+      party + ", " + duration + ".",
+      roomType.value ? "Интересует вариант «" + roomType.selectedOptions[0].textContent + "»." : "Помогите, пожалуйста, выбрать номер.",
+      roomType.value === "family" ? "Подскажите, отдельный ли санузел и какие есть спальные места?" : "",
+      roomType.value === "apartment" ? "Сколько в апартаментах спален и какие есть кровати?" : "",
+      comment,
+      "Есть ли место на эти даты? Сколько стоит проживание за весь срок и каковы условия предоплаты и отмены?"
+    ].filter(Boolean).join("\n");
+    byId("draftMeta").textContent = duration + ", " + party;
+    draft.textContent = message;
+    byId("whatsapp").href = "https://wa.me/79409911666?text=" + encodeURIComponent(message);
+    byId("smsLink").href = "sms:+79409911666?body=" + encodeURIComponent(message);
+    panel.hidden = false;
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "nearest" });
+  });
+
+  byId("copyDraft").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(draft.textContent);
+      copied.textContent = "Сообщение скопировано. Вставьте его в чат с хозяином.";
+    } catch {
+      const selection = getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(draft);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copied.textContent = "Текст выделен. Скопируйте его через меню браузера.";
+    }
+  });
 })();
