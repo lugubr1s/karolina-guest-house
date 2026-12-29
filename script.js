@@ -42,7 +42,8 @@
   });
   function markSection() {
     header.classList.toggle("is-solid", window.scrollY > 10 || navigation.classList.contains("open"));
-    const current = sections.findLastIndex((section) =>
+    const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atBottom ? sections.length - 1 : sections.findLastIndex((section) =>
       section.getBoundingClientRect().top < header.offsetHeight + innerHeight * 0.27
     );
     links.forEach((link, index) => {
@@ -225,8 +226,9 @@
       roomType.value = room.dataset.type;
       guests.value = filter.value !== "0" ? filter.value : { double:"2", triple:"3", family:"4", apartment:"6" }[roomType.value];
       updateCapacity();
+      setError(guests, validate(guests));
+      setError(roomType, validate(roomType));
       updateEstimate();
-      hideDraft();
     });
   });
   function filterRooms() {
@@ -261,25 +263,84 @@
   const checkin = byId("checkin");
   const checkout = byId("checkout");
   const guestName = byId("guestName");
-  const panel = byId("draftPanel");
-  const draft = byId("draftText");
-  const copied = byId("copyStatus");
+  const commentField = byId("comment");
   const estimate = byId("estimate");
   const day = 86400000;
-  function hideDraft() {
-    panel.hidden = true;
-    copied.textContent = "";
-  }
+  const maxBookingDays = 730;
+  const commentLimit = 500;
+  const bookingFields = [checkin, checkout, guests, guestName, roomType, commentField];
   function today() {
     const date = new Date();
     return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"),
       String(date.getDate()).padStart(2, "0")].join("-");
   }
+  function isoDate(time) {
+    return new Date(time).toISOString().slice(0, 10);
+  }
+  function dateValue(field) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(field.value)) return NaN;
+    const time = Date.parse(field.value + "T00:00:00Z");
+    return Number.isFinite(time) && isoDate(time) === field.value ? time : NaN;
+  }
   function updateDates() {
-    checkin.min = today();
-    const first = checkin.valueAsNumber >= Date.parse(checkin.min) ? checkin.valueAsNumber : Date.parse(checkin.min);
-    const next = new Date(first + day);
-    checkout.min = Number.isFinite(next.getTime()) ? next.toISOString().split("T")[0].replace(/^\+0*/, "") : "";
+    const start = Date.parse(today());
+    const end = start + maxBookingDays * day;
+    checkin.min = isoDate(start);
+    checkin.max = isoDate(end - day);
+    checkout.max = isoDate(end);
+    const arrival = dateValue(checkin);
+    const validArrival = arrival >= start && arrival <= end - day;
+    checkout.min = isoDate((validArrival ? arrival : start) + day);
+  }
+  function dateError(field) {
+    const isArrival = field === checkin;
+    if (field.validity.badInput) return "Введите корректную дату.";
+    if (!field.value) return isArrival ? "Выберите дату заезда." : "Выберите дату выезда.";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(field.value) || !Number.isFinite(dateValue(field))) {
+      return "Введите корректную дату в пределах двух лет.";
+    }
+    const date = dateValue(field);
+    if (date > Date.parse(field.max)) return "Можно выбрать дату не более чем на два года вперёд.";
+    if (isArrival && date < Date.parse(checkin.min)) return "Дата заезда не может быть в прошлом.";
+    if (!isArrival && date < Date.parse(checkout.min)) {
+      return !dateError(checkin) ? "Выезд должен быть позже заезда." : "Выберите дату выезда в будущем.";
+    }
+    return "";
+  }
+  function guestError() {
+    return /^[1-6]$/.test(guests.value) ? "" : "Выберите от 1 до 6 гостей.";
+  }
+  function roomError() {
+    if (!roomType.value) return "";
+    const room = rooms.find(item => item.dataset.type === roomType.value);
+    if (!room) return "Выберите номер из списка.";
+    if (!guestError() && Number(guests.value) > Number(room.dataset.max)) {
+      return "Этот номер не вмещает указанное количество гостей.";
+    }
+    return "";
+  }
+  function nameError() {
+    const name = guestName.value.trim().normalize("NFC");
+    if (!name) return "Укажите, как к вам обращаться.";
+    if (name.length < 2 || name.length > 80) return "Имя должно содержать от 2 до 80 символов.";
+    if (!/^\p{L}[\p{L}\p{M}]*(?:[ ’'\-]\p{L}[\p{L}\p{M}]*)*$/u.test(name)) {
+      return "Введите имя буквами, без цифр и посторонних символов.";
+    }
+    return "";
+  }
+  function commentError() {
+    return commentField.value.length > commentLimit ? "Комментарий должен содержать не более 500 символов." : "";
+  }
+  function validate(field) {
+    if (field === checkin || field === checkout) return dateError(field);
+    if (field === guests) return guestError();
+    if (field === roomType) return roomError();
+    if (field === guestName) return nameError();
+    if (field === commentField) return commentError();
+    return "";
+  }
+  function updateCommentCount() {
+    byId("comment-limit").textContent = commentField.value.length + " / " + commentLimit + " символов";
   }
   function setError(field, message = "") {
     const feedback = byId(field.id + "-error");
@@ -302,9 +363,9 @@
   // Both inputs and ISO table dates use UTC midnight. Departure is not a billable night.
   function updateEstimate() {
     estimate.replaceChildren();
-    const start = checkin.valueAsNumber;
-    const end = checkout.valueAsNumber;
-    if (!(end > start && start >= Date.parse(checkin.min))) return;
+    const start = dateValue(checkin);
+    const end = dateValue(checkout);
+    if (dateError(checkin) || dateError(checkout) || guestError() || roomError()) return;
     const nights = (end - start) / day;
     const duration = nights + " " + plural(nights, ["ночь", "ночи", "ночей"]);
     if (!roomType.value) {
@@ -334,11 +395,23 @@
     estimate.append(heading, "По ценам ПриветТура за номер, без доплат за дополнительные места. Итоговую сумму подтвердит хозяин.");
   }
   updateDates();
+  updateCommentCount();
   form.addEventListener("input", (event) => {
-    hideDraft();
-    if (event.target.hasAttribute("aria-invalid")) setError(event.target);
+    const field = event.target;
+    if (field === checkin || field === checkout) {
+      updateDates();
+      updateEstimate();
+    }
+    if (field === commentField) updateCommentCount();
+    if (bookingFields.includes(field) && field.hasAttribute("aria-invalid")) setError(field, validate(field));
+    if (field === checkin && checkout.hasAttribute("aria-invalid")) setError(checkout, validate(checkout));
   });
-  checkin.addEventListener("change", updateDates);
+  form.addEventListener("focusout", (event) => {
+    const field = event.target;
+    if (bookingFields.includes(field) && (field.value || field.validity.badInput || field.hasAttribute("aria-invalid"))) {
+      setError(field, validate(field));
+    }
+  });
   function updateCapacity() {
     for (const room of rooms) {
       const option = roomType.querySelector(`option[value="${room.dataset.type}"]`);
@@ -347,33 +420,35 @@
     }
   }
   form.addEventListener("change", (event) => {
-    hideDraft();
-    if (event.target === guests) updateCapacity();
-    if (event.target.matches("select, input[type=date]")) updateEstimate();
+    const field = event.target;
+    if (field === checkin || field === checkout) updateDates();
+    if (field === guests) updateCapacity();
+    if (bookingFields.includes(field) && (field.value || field.hasAttribute("aria-invalid") || field.validity.badInput)) {
+      setError(field, validate(field));
+    }
+    if (field === checkin && checkout.value) setError(checkout, validate(checkout));
+    if (field === guests) setError(roomType, validate(roomType));
+    if (field.matches("select, input[type=date]")) updateEstimate();
   });
   updateCapacity();
   updateEstimate();
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    hideDraft();
     updateDates();
     updateEstimate();
-    setError(checkin, !checkin.value ? "Выберите дату заезда." :
-      checkin.valueAsNumber < Date.parse(checkin.min) ? "Выберите сегодняшнюю или будущую дату." : "");
-    setError(checkout, !checkout.value ? "Выберите дату выезда." :
-      checkout.valueAsNumber <= checkin.valueAsNumber ? "Выезд должен быть позже заезда." : "");
-    setError(guestName, guestName.value.trim() ? "" : "Укажите, как к вам обращаться.");
+    updateCommentCount();
+    bookingFields.forEach(field => setError(field, validate(field)));
     const invalid = form.querySelector("[aria-invalid=true]");
     if (invalid) {
       invalid.focus();
       return;
     }
 
-    const nights = (checkout.valueAsNumber - checkin.valueAsNumber) / day;
+    const nights = (dateValue(checkout) - dateValue(checkin)) / day;
     const duration = nights + " " + plural(nights, ["ночь", "ночи", "ночей"]);
     const party = guests.selectedOptions[0].textContent;
-    const comment = byId("comment").value.trim();
+    const comment = commentField.value.trim();
     const message = [
       "Ёсик, здравствуйте! Меня зовут " + guestName.value.trim() + ".",
       "Планируем поездку в «Каролину» с " + format(checkin) + " по " + format(checkout) + ".",
@@ -384,26 +459,8 @@
       comment,
       "Есть ли место на эти даты? Сколько стоит проживание за весь срок и каковы условия предоплаты и отмены?"
     ].filter(Boolean).join("\n");
-    byId("draftMeta").textContent = duration + ", " + party;
-    draft.textContent = message;
-    byId("whatsapp").href = "https://wa.me/79409911666?text=" + encodeURIComponent(message);
-    byId("smsLink").href = "sms:+79409911666?body=" + encodeURIComponent(message);
-    panel.hidden = false;
-    panel.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: "nearest" });
+    const whatsappUrl = "https://wa.me/79409911666?text=" + encodeURIComponent(message);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 
-  byId("copyDraft").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(draft.textContent);
-      copied.textContent = "Сообщение скопировано. Вставьте его в чат с хозяином.";
-    } catch {
-      const selection = getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(draft);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      copied.textContent = "Текст выделен. Скопируйте его через меню браузера.";
-    }
-  });
 })();

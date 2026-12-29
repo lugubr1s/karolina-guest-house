@@ -42,10 +42,12 @@
         <a class="nav-link" href="#rooms">Номера</a>
         <a class="nav-link" href="#location">Как добраться</a>
         <a class="nav-link" href="#reviews">Отзывы</a>
-        <a class="nav-link" href="#booking">Контакты</a>
+        <a class="nav-link" href="#contacts">Контакты</a>
+        <a class="nav-link nav-booking-link" href="#booking">Бронирование</a>
       </nav>
       <div class="nav-actions">
         <a class="call" href="tel:+79409911666" aria-label="Позвонить хозяину, +7 940 991-16-66"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (940) 991-16-66</span></a>
+        <a class="btn primary header-booking" href="#booking" aria-label="Забронировать"><svg aria-hidden="true"><use href="#calendar"/></svg><span>Забронировать</span></a>
         <button type="button" id="themeToggle" aria-label="Включить тёмную тему">
           <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9.25 9.25 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg>
           <svg class="day" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg>
@@ -240,51 +242,53 @@
       </div>
     </section>
 
-    <section class="booking section" id="booking" aria-labelledby="bookingTitle">
-      <div class="wrap booking-grid">
+    <section class="section" id="contacts" aria-labelledby="contactsTitle">
+      <div class="wrap booking-grid contacts-grid">
         <div>
-          <h2 id="bookingTitle">Уточнить даты</h2>
+          <h2 id="contactsTitle">Контакты</h2>
           <p>Напишите Ёсику или позвоните напрямую. Он проверит свободные номера, назовёт полную стоимость и условия предоплаты.</p>
+        </div>
+        <div>
           <a class="big-phone" href="tel:+79409911666">+7 (940) 991-16-66</a>
           <div class="actions">
             <a class="text-link" href="https://wa.me/79409911666" target="_blank" rel="noopener noreferrer">WhatsApp<svg aria-hidden="true"><use href="#out"/></svg></a>
             <a class="text-link" href="https://t.me/+79409911666" target="_blank" rel="noopener noreferrer">Telegram<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="booking section" id="booking" aria-labelledby="bookingTitle">
+      <div class="wrap booking-grid">
+        <div>
+          <h2 id="bookingTitle">Бронирование</h2>
+          <p>Выберите даты, количество гостей и номер. Подготовьте сообщение, чтобы уточнить наличие и стоимость проживания.</p>
+        </div>
         <div>
           <form id="bookingForm" novalidate aria-describedby="formNote">
             <div class="fields">
               <div><label for="checkin">Заезд</label><input id="checkin" type="date" required aria-describedby="checkin-error"><p class="error" id="checkin-error" hidden></p></div>
               <div><label for="checkout">Выезд</label><input id="checkout" type="date" required aria-describedby="checkout-error"><p class="error" id="checkout-error" hidden></p></div>
-              <div><label for="guests">Гостей</label><select id="guests">
+              <div><label for="guests">Гостей</label><select id="guests" required aria-describedby="guests-error">
                 <option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
-              </select></div>
-              <div><label for="guestName">Ваше имя</label><input type="text" id="guestName" autocomplete="given-name" required maxlength="80" aria-describedby="guestName-error"><p class="error" id="guestName-error" hidden></p></div>
-              <div class="full"><label for="roomType">Номер</label><select id="roomType">
+              </select><p class="error" id="guests-error" hidden></p></div>
+              <div><label for="guestName">Ваше имя</label><input type="text" id="guestName" autocomplete="given-name" required minlength="2" maxlength="80" aria-describedby="guestName-error"><p class="error" id="guestName-error" hidden></p></div>
+              <div class="full"><label for="roomType">Номер</label><select id="roomType" aria-describedby="roomType-error">
                 <option value="">Помогите выбрать</option>
                 <option value="double">Двухместный</option><option value="triple">Трёхместный</option>
                 <option value="family">Семейный на 4–5 гостей</option><option value="apartment">Апартаменты до 6 гостей</option>
-              </select></div>
+              </select><p class="error" id="roomType-error" hidden></p></div>
               <div class="full estimate" role="status" aria-atomic="true" id="estimate"></div>
               <div class="full"><label for="comment">Комментарий <span>необязательно</span></label>
-                <textarea id="comment" rows="2" maxlength="600" placeholder="Нужен первый этаж или встреча на вокзале?"></textarea>
+                <textarea id="comment" rows="2" maxlength="500" aria-describedby="comment-limit comment-error" placeholder="Нужен первый этаж или встреча на вокзале?"></textarea>
+                <p class="comment-limit" id="comment-limit">0 / 500 символов</p>
+                <p class="error" id="comment-error" hidden></p>
               </div>
             </div>
-            <button type="submit" class="btn primary">Подготовить сообщение</button>
-            <p class="caption" id="formNote">Вы увидите текст до отправки. Даты закрепит хозяин после вашего обращения.</p>
+            <button type="submit" class="btn primary">Написать в WhatsApp</button>
+            <p class="caption" id="formNote">Откроется WhatsApp с готовым сообщением. Отправьте его хозяину, чтобы уточнить наличие.</p>
           </form>
-          <div id="draftPanel" hidden tabindex="-1" aria-labelledby="draftTitle" role="region">
-            <h3 id="draftTitle">Сообщение готово</h3>
-            <p id="draftMeta"></p>
-            <p id="draftText"></p>
-            <div class="actions">
-              <a id="whatsapp" class="btn primary" href="https://wa.me/79409911666" target="_blank" rel="noopener noreferrer">Открыть WhatsApp</a>
-              <button type="button" class="text-link" id="copyDraft">Скопировать</button>
-              <a class="text-link" id="smsLink" href="sms:+79409911666">Открыть SMS</a>
-            </div>
-            <p class="caption" id="copyStatus" role="status"></p>
-          </div>
-          <noscript>Для черновика нужен JavaScript. Вы можете сразу написать или позвонить по номеру выше.</noscript>
+          <noscript>Для заполнения сообщения нужен JavaScript. Вы можете сразу написать или позвонить по номеру в разделе <a href="#contacts">«Контакты»</a>.</noscript>
         </div>
       </div>
     </section>
