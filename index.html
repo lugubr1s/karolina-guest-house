@@ -48,10 +48,6 @@
       <div class="nav-actions">
         <a class="call" href="tel:+79409911666" aria-label="Позвонить хозяину, +7 940 991-16-66"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (940) 991-16-66</span></a>
         <a class="btn primary header-booking" href="#booking" aria-label="Забронировать"><svg aria-hidden="true"><use href="#calendar"/></svg><span>Забронировать</span></a>
-        <button type="button" id="themeToggle" aria-label="Включить тёмную тему">
-          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9.25 9.25 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg>
-          <svg class="day" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg>
-        </button>
       </div>
       <button type="button" class="menu-button" aria-expanded="false" aria-controls="navList" aria-label="Меню"><span></span></button>
     </div>
@@ -65,7 +61,7 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Новая Гагра, Абхазия</p>
-          <h1 class="hero-title" id="heroTitle">Каролина</h1>
+          <div class="hero-title-motion"><h1 class="hero-title" id="heroTitle">Каролина</h1></div>
           <p class="hero-lead">Гостевой дом для пар и&nbsp;семей.<br>До моря около 500&nbsp;метров.</p>
           <div class="actions hero-actions">
             <a class="btn primary" href="#rooms">Выбрать номер<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -87,7 +83,6 @@
         <h2 id="aboutTitle">За коваными<br> воротами</h2>
         <p>Во дворе цветёт клумба, под зонтами стоят столики. На первом этаже есть летняя кухня. Утром можно сходить на рынок за фруктами и приготовить завтрак дома.</p>
         <p>На верхние этажи ведёт открытая лестница с коваными перилами. Лифта нет. Если с вами коляска, спросите Ёсика, на каком этаже свободна комната.</p>
-        <a class="text-link" href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">Посмотреть двор и фасад на ИдиСюда<svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <div class="home-gallery">
         <a class="photo home-main" data-gallery="0" href="assets/photos/house-atrium-1024.webp" aria-label="Все 14 фото, открыть галерею с фотографии лестницы">
@@ -151,7 +146,6 @@
                 <a class="choose" href="#booking">Уточнить цену и даты<svg aria-hidden="true"><use href="#arrow"/></svg></a>
               </div>
             </details>
-            <a class="text-link" href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">Больше фотографий номеров<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
         </div>
       </div>
@@ -194,39 +188,46 @@
           <p class="caption">На открытке есть карта и телефон. Их можно будет посмотреть без интернета.</p>
         </div>
         <div class="map-frame">
-          <img src="assets/map-gagra-800.webp" srcset="assets/map-gagra-800.webp 800w, assets/map-gagra-1520.webp 1520w" sizes="(min-width: 900px) 49vw, 90vw" width="1520" height="1000" alt="Карта района. Гостевой дом на улице Авидзба, 18А к востоку от берега" loading="lazy">
-          <span class="map-marker" aria-hidden="true">Каролина</span>
+          <a class="map-link" href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/" target="_blank" rel="noopener noreferrer" aria-label="Открыть гостевой дом «Каролина» в Яндекс Картах">
+            <img src="assets/map-gagra-800.webp" srcset="assets/map-gagra-800.webp 800w, assets/map-gagra-1520.webp 1520w" sizes="(min-width: 900px) 49vw, 90vw" width="1520" height="1000" alt="Карта района. Гостевой дом на улице Авидзба, 18А к востоку от берега" loading="lazy">
+            <span class="map-marker" aria-hidden="true">Каролина</span>
+          </a>
           <a href="https://www.openstreetmap.org/copyright" class="credit" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
         </div>
       </div>
     </section>
 
     <section class="reviews" id="reviews" aria-labelledby="reviewTitle">
-      <div class="review-art"><img src="assets/hero-gagra-1280.webp" width="1280" height="720" loading="lazy" alt="Вечер на галечном берегу Гагры"></div>
-      <div class="review-copy">
-        <h2 id="reviewTitle">Отзывы гостей</h2>
-        <div class="stories" aria-live="polite">
-          <figure>
-            <blockquote>«Кавказское гостеприимство сочетается с отличным расположением!»</blockquote>
-            <figcaption>Ирина Рачковская, июль 2026<br><a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/reviews/" target="_blank" rel="noopener noreferrer">Яндекс Карты</a></figcaption>
-          </figure>
-          <figure>
-            <blockquote>«…готовили рыбу с рынка (он в 5 минутах ходьбы)».</blockquote>
-            <figcaption>Сергей и Ольга, август 2024<br><a href="https://privettur.ru/gagra/h_114616/#recall-221629" target="_blank" rel="noopener noreferrer">ПриветТур</a></figcaption>
-          </figure>
-          <figure>
-            <blockquote>«Наша дружная компания размещалась в трех прекрасных, уютных, комфортных номерах».</blockquote>
-            <figcaption>Наталья, сентябрь 2026<br><a href="https://privettur.ru/gagra/h_114616/#recall-307714" target="_blank" rel="noopener noreferrer">ПриветТур</a></figcaption>
-          </figure>
-          <figure>
-            <blockquote>«Понравилось, что можно готовить самому».</blockquote>
-            <figcaption>Артур, июнь 2024<br><a href="https://otdyh-abhazia.ru/gagra/gostevye-doma/gostevoj-dom-karolina-26303/#reviews" target="_blank" rel="noopener noreferrer">Отдых в Абхазии</a></figcaption>
-          </figure>
+      <div class="wrap section">
+        <div class="review-heading">
+          <h2 id="reviewTitle">Отзывы гостей</h2>
         </div>
-        <div class="arrows" id="reviewControls">
-          <button type="button" class="round prev" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <span id="reviewCount">1 из 4</span>
-          <button type="button" class="round next" aria-label="Следующий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="stories" id="stories" tabindex="0" role="region" aria-labelledby="reviewTitle">
+          <figure>
+            <blockquote>Отдыхали в гостевом доме «Каролина» с 5–12 сентября. Наша дружная компания размещалась в трёх прекрасных, уютных, комфортных номерах. Ёсик – это не просто хозяин, это человек-душа. К каждому гостю находит индивидуальный подход. Приехали утром, до заселения оставалось 4 часа, никаких проблем, предоставили сразу номера. Отдельное спасибо Оксане за её тёплое отношение. Если кто-то собирается в Абхазию, обязательно остановитесь в гостевом доме «Каролина», который находится в Гагре. Крепкого здоровья Вам, процветания, отличных гостей.</blockquote>
+            <figcaption><div>Наталья · Рязань<time datetime="2026-09">Сентябрь 2026</time></div><a href="https://privettur.ru/gagra/h_114616/#recall-307714" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Натальи на ПриветТуре">ПриветТур</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Если вы ищете идеальное место для душевного, комфортного и при этом доступного отдыха в Абхазии, присмотритесь к гостевому дому «Каролина» (Новая Гагра ул. Авидзба, 18А). Это тот самый случай, когда кавказское гостеприимство сочетается с отличным расположением!</blockquote>
+            <figcaption><div>Ирина Рачковская<time datetime="2026-07">Июль 2026</time></div><a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Ирины Рачковской на Яндекс Картах">Яндекс Карты</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Только уехали. Могу сказать, что отельчик приличный. Снимали комнату на третьем этаже. Комната очень достойная, как в Турции номера стандарт. Без питания. Ёсик – отличный хозяин, очень заботливый. :) Номера убирают по желанию, полотенца и постель тоже, но мы не загружали прелестную девушку Оксану. И за собой убирали сами. Ёсик решал вопросы и с трансфером тоже. Туда и обратно с комфортом. Рекомендую на все :). И думаю, что мы ещё раз приедем. :) До моря 200 метров, между отелями есть проход.</blockquote>
+            <figcaption><div>Оксана · Ханты-Мансийск<time datetime="2025-09">Сентябрь 2025</time></div><a href="https://privettur.ru/gagra/h_114616/#recall-229720" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Оксаны на ПриветТуре">ПриветТур</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Отдыхали у Ёсика в июне 2025 года. Все супер. Отличные, чистые номера, гостеприимный хозяин. Встретил, проводил. При встрече угостил домашним вином, что очень приятно. Море в 5 минутах ходьбы прогулочным шагом. Рынок неподалёку. Парковка во дворе бесплатная. Обязательно вернемся ещё.</blockquote>
+            <figcaption><div>Елена Бекренева · Тамбов<time datetime="2025-06">Июнь 2025</time></div><a href="https://privettur.ru/gagra/h_114616/#recall-222778" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Елены Бекреневой на ПриветТуре">ПриветТур</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Лучший гостевой дом в Гагре! Удобства в номере, близко к морю и рынку. Постель мягкая, сон отличный. Трансфер заказали заранее – всё прошло гладко. Обязательно приедем ещё!</blockquote>
+            <figcaption><div>Виктория · Красноярск<time datetime="2024-08">Август 2024</time></div><a href="https://privettur.ru/gagra/h_114616/#recall-221636" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Виктории на ПриветТуре">ПриветТур</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>Понравилось, что можно готовить самому. Рынок рядом – свежие овощи и рыба. Номер четырёхместный – идеально для компании. Парковка бесплатная. Всем советую!</blockquote>
+            <figcaption><div>Артур · Пермь<time datetime="2024-06">Июнь 2024</time></div><a href="https://privettur.ru/gagra/h_114616/#recall-221635" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Артура на ПриветТуре">ПриветТур</a></figcaption>
+          </figure>
+
         </div>
       </div>
     </section>
@@ -298,14 +299,15 @@
     <div class="footer-row">
       <a class="brand" href="#top" aria-label="Каролина, в начало"><svg aria-hidden="true"><use href="#sun"/></svg>Каролина</a>
       <p>Абхазия, Гагра, ул. Авидзба, 18А</p>
+      <a class="text-link" href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">Фотографии на ИдиСюда<svg aria-hidden="true"><use href="#out"/></svg></a>
       <a class="text-link" href="#top">В начало страницы</a>
     </div>
-    <details>
-      <summary>Об открытке, фотографиях и источниках</summary>
-      <p>Обложка нарисована с помощью ИИ по мотивам <a href="https://www.idisuda.ru/photo.php?n=15475" target="_blank" rel="noopener noreferrer">фасада и двора</a>. Вид на побережье условный. Интерьеры снял Ёсик Т. в июне 2025 года, <a href="https://yandex.ru/maps/org/gostevoy_dom_karolina/30953620225/gallery/" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>.</p>
-      <p>Фото заката в Гагре © <a href="https://commons.wikimedia.org/wiki/File:Georgia,_Abkhasia,_Gagra_-_Пляж_(Гагра)_WMID4615364.jpg" target="_blank" rel="noopener noreferrer">serbel73, Wikimedia Commons</a>. Кадрировано. <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
-      <p>Условия проживания и связи взяты из <a href="https://www.idisuda.ru/fullinfo.php?n=15475" target="_blank" rel="noopener noreferrer">ИдиСюда</a> и <a href="https://privettur.ru/gagra/h_114616/" target="_blank" rel="noopener noreferrer">ПриветТура</a>. В отзывах приведены фрагменты. Данные проверены 29 декабря 2026 года.</p>
-    </details>
+
+    <button type="button" id="themeToggle" aria-label="Включить тёмную тему">
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9.25 9.25 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg>
+      <svg class="day" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg>
+      <span class="theme-label">Включить тёмную тему</span>
+    </button>
   </footer>
 
   <dialog id="galleryDialog" aria-label="Фотографии гостевого дома">

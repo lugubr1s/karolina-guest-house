@@ -66,6 +66,7 @@
     byId("nightScene").media = dark ? "all" : "not all";
     toggleTheme.title = dark ? "Включить светлую тему" : "Включить тёмную тему";
     toggleTheme.setAttribute("aria-label", toggleTheme.title);
+    toggleTheme.querySelector(".theme-label").textContent = toggleTheme.title;
     document.querySelector("meta[name=theme-color]").content = dark ? "#01262b" : "#fceed8";
   }
   setTheme();
@@ -106,40 +107,177 @@
     img.src = "assets/photos/" + file + ".webp";
   }
   const dialog = byId("galleryDialog");
-  const galleryImage = byId("galleryImage");
+  let galleryImage = byId("galleryImage");
   const galleryState = byId("galleryState");
+  const galleryMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let album = allPhotos;
   let position = 0;
-  function showPhoto(index) {
-    position = (index + album.length) % album.length;
-    galleryState.textContent = "Загружаем фото…";
-    setImage(galleryImage, album[position]);
+  let galleryVersion = 0;
+  let galleryTransition = null;
+  let galleryClosing = false;
+  let galleryCloseTimer = 0;
+  let galleryOpener = null;
+
+  function bindGalleryImage(image) {
+    image.addEventListener("load", () => {
+      if (image === galleryImage) galleryState.textContent = "";
+    });
+    image.addEventListener("error", () => {
+      if (image === galleryImage) galleryState.textContent = "Не удалось загрузить фото. Попробуйте другой снимок.";
+    });
+  }
+  bindGalleryImage(galleryImage);
+
+  function updateGalleryInfo() {
     byId("galleryCounter").textContent = (position + 1) + " из " + album.length;
-    byId("galleryCaption").textContent = galleryImage.alt;
+    byId("galleryCaption").textContent = images[album[position]][1];
     byId("galleryNext").hidden = byId("galleryPrev").hidden = album.length === 1;
   }
-  galleryImage.addEventListener("load", () => { galleryState.textContent = ""; });
-  galleryImage.addEventListener("error", () => {
-    galleryState.textContent = "Не удалось открыть фото. Попробуйте другой снимок.";
+  function preloadGalleryNeighbors() {
+    if (album.length < 2) return;
+    for (const offset of [-1, 1]) {
+      const image = new Image();
+      image.decoding = "async";
+      setImage(image, album[(position + offset + album.length) % album.length]);
+    }
+  }
+  function finishGalleryTransition() {
+    if (!galleryTransition) return;
+    const {next, entering, leaving} = galleryTransition;
+    galleryTransition = null;
+    galleryImage.replaceWith(next);
+    galleryImage = next;
+    galleryImage.id = "galleryImage";
+    galleryImage.classList.remove("gallery-incoming");
+    galleryImage.removeAttribute("aria-hidden");
+    bindGalleryImage(galleryImage);
+    entering.cancel();
+    leaving.cancel();
+    galleryState.textContent = "";
+  }
+  function setGalleryPhoto(key) {
+    galleryState.textContent = "Загружаем фото…";
+    setImage(galleryImage, key);
+    if (galleryImage.complete && galleryImage.naturalWidth) galleryState.textContent = "";
+    updateGalleryInfo();
+    preloadGalleryNeighbors();
+  }
+  function showPhoto(index) {
+    if (dialog.open && galleryClosing) return;
+    const direction = dialog.open ? Math.sign(index - position) : 0;
+    position = (index + album.length) % album.length;
+    const key = album[position];
+    const version = ++galleryVersion;
+    finishGalleryTransition();
+    if (!direction || galleryMotion.matches || !galleryImage.animate ||
+        !galleryImage.complete || !galleryImage.naturalWidth) {
+      setGalleryPhoto(key);
+      return;
+    }
+
+    const next = new Image(1024, 768);
+    next.decoding = "async";
+    setImage(next, key);
+    if (next.src === galleryImage.src || !next.decode) {
+      setGalleryPhoto(key);
+      return;
+    }
+    next.decode().then(() => {
+      if (version !== galleryVersion || !dialog.open) return;
+      if (galleryMotion.matches) {
+        setGalleryPhoto(key);
+        return;
+      }
+      next.className = "gallery-incoming";
+      next.setAttribute("aria-hidden", "true");
+      galleryImage.after(next);
+      galleryState.textContent = "";
+      updateGalleryInfo();
+      preloadGalleryNeighbors();
+
+      const timing = {duration:360, easing:"cubic-bezier(.22,.61,.36,1)", fill:"both"};
+      const entering = next.animate([
+        {transform:"translateX(" + direction * 14 + "%)", opacity:0},
+        {transform:"translateX(0)", opacity:1}
+      ], timing);
+      const leaving = galleryImage.animate([
+        {transform:"translateX(0)", opacity:1},
+        {transform:"translateX(" + direction * -14 + "%)", opacity:0}
+      ], timing);
+      galleryTransition = {next, entering, leaving};
+      entering.finished.then(() => {
+        if (galleryTransition?.entering === entering) finishGalleryTransition();
+      }, () => {});
+    }, () => {
+      if (version === galleryVersion && dialog.open) setGalleryPhoto(key);
+    });
+  }
+  function finishGalleryClose() {
+    clearTimeout(galleryCloseTimer);
+    galleryCloseTimer = 0;
+    if (dialog.open) {
+      dialog.close();
+      if (galleryOpener?.isConnected) galleryOpener.focus({preventScroll:true});
+    }
+  }
+  function closeGallery() {
+    if (!dialog.open || galleryClosing) return;
+    const visibleOpacity = Number(getComputedStyle(dialog).opacity);
+    galleryClosing = true;
+    galleryVersion++;
+    dialog.classList.add("gallery-closing");
+    dialog.classList.remove("gallery-visible");
+    if (galleryMotion.matches || visibleOpacity < .001) finishGalleryClose();
+    else galleryCloseTimer = setTimeout(finishGalleryClose, 900);
+  }
+  dialog.addEventListener("transitionend", event => {
+    if (galleryClosing && event.target === dialog && !event.pseudoElement && event.propertyName === "opacity") {
+      finishGalleryClose();
+    }
+  });
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeGallery();
+  });
+  galleryMotion.addEventListener("change", () => {
+    if (!galleryMotion.matches) return;
+    finishGalleryTransition();
+    if (galleryClosing) finishGalleryClose();
+  });
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    clearTimeout(galleryCloseTimer);
+    galleryCloseTimer = 0;
+    galleryClosing = false;
+    galleryVersion++;
+    finishGalleryTransition();
+    dialog.classList.remove("gallery-visible", "gallery-closing");
   });
   function openGallery(event, keys, index) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
+    if (dialog.open) return;
+    galleryClosing = false;
+    galleryOpener = event.currentTarget;
+    dialog.classList.remove("gallery-visible", "gallery-closing");
     album = keys;
     showPhoto(index);
     dialog.showModal();
+    getComputedStyle(dialog).opacity;
+    getComputedStyle(dialog, "::backdrop").opacity;
+    dialog.classList.add("gallery-visible");
   }
   document.querySelectorAll("[data-gallery]").forEach((link) => {
     link.addEventListener("click", (event) => openGallery(event, allPhotos, Number(link.dataset.gallery)));
   });
   byId("galleryPrev").addEventListener("click", () => showPhoto(position - 1));
   byId("galleryNext").addEventListener("click", () => showPhoto(position + 1));
-  dialog.querySelector("[data-gallery-close]").addEventListener("click", () => dialog.close());
+  dialog.querySelector("[data-gallery-close]").addEventListener("click", closeGallery);
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeGallery();
   });
   dialog.addEventListener("keydown", (event) => {
-    if (album.length < 2) return;
+    if (galleryClosing || album.length < 2) return;
     if (event.key === "ArrowLeft") showPhoto(position - 1);
     if (event.key === "ArrowRight") showPhoto(position + 1);
   });
@@ -160,22 +298,152 @@
     if (album.length > 1) showPhoto(position + step);
   });
 
+
+  const detailMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const activeDetails = new WeakMap();
+
+  function clearDetailAnimation(detail, open) {
+    const state = activeDetails.get(detail);
+    activeDetails.delete(detail);
+    if (state) state.animation.cancel();
+    detail.style.height = "";
+    detail.style.overflow = "";
+    detail.removeAttribute("data-detail-closing");
+    detail.open = open;
+  }
+
+  function desiredDetailState(detail) {
+    return activeDetails.get(detail)?.open ?? detail.open;
+  }
+
+  function animateDetail(detail, open, initialHeight = detail.getBoundingClientRect().height) {
+    const previous = activeDetails.get(detail);
+    if (previous) {
+      activeDetails.delete(detail);
+      previous.animation.cancel();
+    }
+    if (detailMotion.matches || !detail.animate || detail.hidden || initialHeight <= 0) {
+      clearDetailAnimation(detail, open);
+      return Promise.resolve();
+    }
+    detail.style.height = "";
+    detail.style.overflow = "";
+    detail.open = true;
+    const summary = detail.querySelector(":scope > summary");
+    const style = getComputedStyle(detail);
+    const finalHeight = open ? detail.getBoundingClientRect().height :
+      summary.getBoundingClientRect().height + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+    if (Math.abs(initialHeight - finalHeight) < 1) {
+      clearDetailAnimation(detail, open);
+      return Promise.resolve();
+    }
+    detail.style.height = initialHeight + "px";
+    detail.style.overflow = "hidden";
+    detail.toggleAttribute("data-detail-closing", !open);
+    const animation = detail.animate([
+      {height:initialHeight + "px"},
+      {height:finalHeight + "px"}
+    ], {duration:open ? 350 : 290, easing:"cubic-bezier(.22,.61,.36,1)", fill:"forwards"});
+    activeDetails.set(detail, {animation, open});
+    return animation.finished.then(() => {
+      if (activeDetails.get(detail)?.animation === animation) clearDetailAnimation(detail, open);
+    }, () => {});
+  }
+
+  document.querySelectorAll("details:not(.room)").forEach(detail => {
+    detail.querySelector(":scope > summary").addEventListener("click", event => {
+      if (detailMotion.matches || !detail.animate) return;
+      event.preventDefault();
+      animateDetail(detail, !desiredDetailState(detail));
+    });
+  });
+  detailMotion.addEventListener("change", () => {
+    if (!detailMotion.matches) return;
+    document.querySelectorAll("details").forEach(detail => {
+      if (activeDetails.has(detail)) clearDetailAnimation(detail, desiredDetailState(detail));
+    });
+  });
+
   const filter = byId("partySize");
   const rooms = Array.from(document.querySelectorAll(".room"));
   const visual = document.querySelector(".room-visual");
   const thumbs = byId("roomThumbs");
   const cover = byId("roomCover");
-  const roomImage = byId("roomImage");
+  let roomImage = byId("roomImage");
   const guests = byId("guests");
   const roomType = byId("roomType");
   let roomSet;
   let photoIndex;
+  let activeRoom = rooms.find(room => room.open) || null;
+
+
+  let roomPhotoVersion = 0;
+  let roomPhotoTransition = null;
+
+  function onRoomImageError(event) {
+    if (event.currentTarget === roomImage) {
+      byId("roomCaption").textContent = "Не удалось загрузить фото. Посмотрите альбом на ИдиСюда.";
+    }
+  }
+
+  function finishRoomPhotoTransition() {
+    if (!roomPhotoTransition) return;
+    const {next, animation} = roomPhotoTransition;
+    roomPhotoTransition = null;
+    roomImage.replaceWith(next);
+    roomImage = next;
+    roomImage.id = "roomImage";
+    roomImage.classList.remove("room-photo-incoming");
+    roomImage.removeAttribute("aria-hidden");
+    roomImage.addEventListener("error", onRoomImageError);
+    animation.cancel();
+  }
+
+  function swapRoomPhoto(key) {
+    const next = new Image();
+    next.decoding = "async";
+    setImage(next, key);
+    if (roomPhotoTransition?.next.src === next.src) return;
+    const version = ++roomPhotoVersion;
+    finishRoomPhotoTransition();
+    if (roomImage.src === next.src) {
+      roomImage.alt = next.alt;
+      return;
+    }
+    if (detailMotion.matches || !next.animate || !next.decode || !roomImage.complete || !roomImage.naturalWidth || visual.hidden) {
+      setImage(roomImage, key);
+      return;
+    }
+    next.decode().then(() => {
+      if (version !== roomPhotoVersion) return;
+      if (detailMotion.matches || visual.hidden) {
+        setImage(roomImage, key);
+        return;
+      }
+      next.className = "room-photo-incoming";
+      next.setAttribute("aria-hidden", "true");
+      cover.insertBefore(next, cover.querySelector(".show-all"));
+      const animation = next.animate([{opacity:0}, {opacity:1}], {
+        duration:420,
+        easing:"cubic-bezier(.22,.61,.36,1)",
+        fill:"both"
+      });
+      roomPhotoTransition = {next, animation};
+      animation.finished.then(() => {
+        if (roomPhotoTransition?.animation === animation) finishRoomPhotoTransition();
+      }, () => {});
+    }, () => {
+      if (version === roomPhotoVersion) setImage(roomImage, key);
+    });
+  }
 
   function selectPhoto(index) {
     photoIndex = index;
-    setImage(roomImage, roomSet[index]);
-    cover.href = roomImage.src;
-    byId("roomCaption").textContent = roomImage.alt;
+    const key = roomSet[index];
+    const [file, description] = images[key];
+    cover.href = "assets/photos/" + file + ".webp";
+    byId("roomCaption").textContent = description;
+    swapRoomPhoto(key);
     byId("roomImageCount").textContent = roomSet.length > 1
       ? (index + 1) + " из " + roomSet.length
       : "Увеличить фото";
@@ -183,8 +451,10 @@
       button.setAttribute("aria-pressed", String(i === index))
     );
   }
-  function setRoom(room) {
-    rooms.forEach((item) => { item.open = room === item; });
+  function setRoom(room, animate = false) {
+    const heights = new Map(rooms.map(item => [item, item.getBoundingClientRect().height]));
+    activeRoom = room;
+    if (!animate) rooms.forEach(item => clearDetailAnimation(item, item === room));
     if (small.matches && room) room.querySelector(".room-detail").prepend(visual);
     else document.querySelector(".room-browser").prepend(visual);
     visual.hidden = !room && small.matches;
@@ -204,23 +474,30 @@
       });
     }
     selectPhoto(0);
+    if (!animate) return Promise.resolve();
+    return Promise.all(rooms.map(item => {
+      const open = item === room;
+      if (!activeDetails.has(item) && item.open === open) return Promise.resolve();
+      return animateDetail(item, open, heights.get(item));
+    }));
   }
   cover.addEventListener("click", (event) => openGallery(event, roomSet, photoIndex));
-  roomImage.addEventListener("error", () => {
-    byId("roomCaption").textContent = "Не удалось загрузить фото. Посмотрите альбом на ИдиСюда.";
-  });
+  roomImage.addEventListener("error", onRoomImageError);
+  detailMotion.addEventListener("change", () => { if (detailMotion.matches) finishRoomPhotoTransition(); });
   small.addEventListener("change", () => {
     setMenu(false);
-    setRoom(rooms.find((room) => room.open));
+    setRoom(activeRoom);
   });
   rooms.forEach((room) => {
     const summary = room.querySelector("summary");
     summary.addEventListener("click", (event) => {
       event.preventDefault();
-      setRoom(room.open ? null : room);
-      if (summary.getBoundingClientRect().top < header.offsetHeight || small.matches) {
-        summary.scrollIntoView({ block: "start" });
-      }
+      const next = activeRoom === room ? null : room;
+      setRoom(next, true).then(() => {
+        if (activeRoom === next && summary.getBoundingClientRect().top < header.offsetHeight) {
+          summary.scrollIntoView({ block: "start" });
+        }
+      });
     });
     room.querySelector(".choose").addEventListener("click", () => {
       roomType.value = room.dataset.type;
@@ -237,26 +514,12 @@
       room.hidden = count > 0 && (count < Number(room.dataset.min) || count > Number(room.dataset.max));
     }
     const visible = rooms.filter((room) => !room.hidden);
-    setRoom(visible.find((room) => room.open) || visible[0]);
+    setRoom(visible.includes(activeRoom) ? activeRoom : (visible[0] || null));
     byId("filterStatus").textContent = "Подходящих вариантов: " + visible.length;
   }
   filter.addEventListener("change", filterRooms);
   filterRooms();
 
-  const stories = Array.from(document.querySelectorAll(".stories figure"));
-  let review = 0;
-  function turnReview(step) {
-    review = (review + step + stories.length) % stories.length;
-    stories.forEach((figure, i) => {
-      figure.setAttribute("aria-hidden", String(i !== review));
-      figure.inert = i !== review;
-    });
-    byId("reviewCount").textContent = (review + 1) + " из " + stories.length;
-  }
-  turnReview(0);
-  document.querySelector("#reviewControls .prev").addEventListener("click", () => turnReview(-1));
-  document.querySelector("#reviewControls .next").addEventListener("click", () => turnReview(1));
-  onSwipe(document.querySelector(".stories"), turnReview);
 
 
   const form = byId("bookingForm");
@@ -463,4 +726,198 @@
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 
+
+  const reviews = byId("stories");
+  const reviewCards = [...reviews.children];
+  const reviewMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const reviewSpeed = 36;
+  let reviewCopies = [];
+  let reviewCycle = 0;
+  let reviewPosition = 0;
+  let reviewFrame = 0;
+  let reviewLastFrame = 0;
+  let reviewVisible = false;
+  let reviewHovered = false;
+  let reviewPointer = null;
+  let reviewManualTimer = 0;
+  let reviewDrag = null;
+  let suppressReviewClick = false;
+
+
+  function pauseReviews() {
+    cancelAnimationFrame(reviewFrame);
+    reviewFrame = 0;
+    reviewLastFrame = 0;
+  }
+  function resumeReviews() {
+    if (reviewFrame || !reviewCycle || reviewMotion.matches || !reviewVisible ||
+        document.hidden || reviewHovered || reviewPointer !== null ||
+        reviewManualTimer || reviews.contains(document.activeElement) &&
+        document.activeElement.matches(":focus-visible")) return;
+    reviewPosition = reviews.scrollLeft;
+    reviewLastFrame = 0;
+    reviewFrame = requestAnimationFrame(scrollReviews);
+  }
+  function scrollReviews(now) {
+    if (reviewLastFrame) {
+      reviewPosition += reviewSpeed * Math.min(now - reviewLastFrame, 50) / 1000;
+      if (reviewPosition >= reviewCycle * 2 || reviewPosition < reviewCycle) {
+        reviewPosition = reviewCycle + ((reviewPosition % reviewCycle) + reviewCycle) % reviewCycle;
+      }
+      reviews.scrollLeft = reviewPosition;
+    }
+    reviewLastFrame = now;
+    reviewFrame = requestAnimationFrame(scrollReviews);
+  }
+  function cloneReview(card) {
+    const copy = card.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a,button,[tabindex]").forEach(el => el.tabIndex = -1);
+    reviewCopies.push(copy);
+    return copy;
+  }
+  function measureReviewCycle() {
+    if (!reviewCopies.length) return;
+    const oldCycle = reviewCycle;
+    const current = reviews.scrollLeft;
+    reviewCycle = reviewCards[0].getBoundingClientRect().left -
+      reviewCopies[0].getBoundingClientRect().left;
+    const fraction = oldCycle ? ((current % oldCycle) + oldCycle) % oldCycle / oldCycle : 0;
+    pauseReviews();
+    reviews.scrollLeft = reviewCycle * (1 + fraction);
+    resumeReviews();
+  }
+  function prepareReviews() {
+    pauseReviews();
+    if (reviewMotion.matches || !("IntersectionObserver" in window) || reviewCards.length < 3) {
+      if (reviewCopies.length) {
+        const position = reviewCycle ? ((reviews.scrollLeft % reviewCycle) + reviewCycle) % reviewCycle : 0;
+        reviewCopies.forEach(copy => copy.remove());
+        reviewCopies = [];
+        reviewCycle = 0;
+        reviews.classList.remove("review-loop");
+        reviews.scrollLeft = position;
+      }
+      return;
+    }
+    if (!reviewCopies.length) {
+      reviews.prepend(...reviewCards.map(cloneReview));
+      reviews.append(...reviewCards.map(cloneReview));
+      reviews.classList.add("review-loop");
+    }
+    measureReviewCycle();
+  }
+  function deferReviewResume() {
+    pauseReviews();
+    clearTimeout(reviewManualTimer);
+    reviewManualTimer = setTimeout(() => {
+      reviewManualTimer = 0;
+      resumeReviews();
+    }, 2500);
+  }
+  reviews.addEventListener("pointerenter", event => {
+    if (event.pointerType === "touch") return;
+    reviewHovered = true;
+    pauseReviews();
+  });
+  reviews.addEventListener("pointerleave", event => {
+    if (event.pointerType === "touch") return;
+    reviewHovered = false;
+    resumeReviews();
+  });
+  reviews.classList.add("review-draggable");
+  reviews.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressReviewClick = false;
+    reviewPointer = event.pointerId;
+    pauseReviews();
+    if (event.pointerType !== "mouse") return;
+    reviewDrag = {x:event.clientX, position:reviews.scrollLeft, active:false};
+    reviews.classList.add("review-pressed");
+  });
+  reviews.addEventListener("dragstart", event => {
+    if (reviewDrag) event.preventDefault();
+  });
+  window.addEventListener("pointermove", event => {
+    if (!reviewDrag || event.pointerId !== reviewPointer) return;
+    if (!reviewDrag.active) {
+      if (Math.abs(event.clientX - reviewDrag.x) < 6) return;
+      reviewDrag.active = true;
+      reviews.classList.add("review-dragging");
+      reviews.setPointerCapture(event.pointerId);
+    }
+    event.preventDefault();
+    reviewDrag.position += reviewDrag.x - event.clientX;
+    reviewDrag.x = event.clientX;
+    if (reviewCycle) {
+      reviewDrag.position = reviewCycle + ((reviewDrag.position % reviewCycle) + reviewCycle) % reviewCycle;
+    } else {
+      reviewDrag.position = Math.max(0, Math.min(reviews.scrollWidth - reviews.clientWidth, reviewDrag.position));
+    }
+    reviews.scrollLeft = reviewDrag.position;
+  }, {passive:false});
+  function releaseReviewPointer(event) {
+    if (event.pointerId !== reviewPointer) return;
+    if (reviewDrag) {
+      suppressReviewClick = reviewDrag.active;
+      reviewDrag = null;
+      reviews.classList.remove("review-pressed", "review-dragging");
+      if (reviews.hasPointerCapture(event.pointerId)) reviews.releasePointerCapture(event.pointerId);
+      reviewHovered = reviews.matches(":hover");
+    }
+    reviewPointer = null;
+    deferReviewResume();
+  }
+  window.addEventListener("pointerup", releaseReviewPointer);
+  window.addEventListener("pointercancel", releaseReviewPointer);
+  reviews.addEventListener("lostpointercapture", event => {
+    if (reviewDrag) releaseReviewPointer(event);
+  });
+  reviews.addEventListener("click", event => {
+    if (!suppressReviewClick || event.detail === 0) return;
+    suppressReviewClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+  reviews.addEventListener("wheel", deferReviewResume, {passive:true});
+  reviews.addEventListener("scroll", () => {
+    if (reviewManualTimer && !reviewFrame) deferReviewResume();
+  }, {passive:true});
+  reviews.addEventListener("focusin", pauseReviews);
+  reviews.addEventListener("focusout", () => queueMicrotask(resumeReviews));
+  reviewMotion.addEventListener("change", prepareReviews);
+  window.addEventListener("resize", measureReviewCycle);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseReviews();
+    else resumeReviews();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      reviewVisible = entry.isIntersecting;
+      if (reviewVisible) resumeReviews();
+      else pauseReviews();
+    }).observe(reviews);
+  }
+  prepareReviews();
+
+  function initPhotoReveal() {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const photos = [...document.querySelectorAll(".home-gallery .photo, .room-cover")];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("photo-reveal-visible");
+        observer.unobserve(entry.target);
+      }
+    }, {rootMargin:"0px 0px -6% 0px", threshold:0.08});
+    for (const photo of photos) {
+      photo.classList.add("photo-reveal");
+      photo.addEventListener("focusin", () => {
+        photo.classList.add("photo-reveal-visible");
+        observer.unobserve(photo);
+      }, {once:true});
+      observer.observe(photo);
+    }
+  }
+  initPhotoReveal();
 })();
