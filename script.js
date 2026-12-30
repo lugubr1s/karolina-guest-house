@@ -545,15 +545,21 @@
     const time = Date.parse(field.value + "T00:00:00Z");
     return Number.isFinite(time) && isoDate(time) === field.value ? time : NaN;
   }
-  function updateDates() {
+  function bookingDateBounds() {
     const start = Date.parse(today());
     const end = start + maxBookingDays * day;
-    checkin.min = isoDate(start);
-    checkin.max = isoDate(end - day);
-    checkout.max = isoDate(end);
     const arrival = dateValue(checkin);
     const validArrival = arrival >= start && arrival <= end - day;
-    checkout.min = isoDate((validArrival ? arrival : start) + day);
+    return {start, end, departureStart: (validArrival ? arrival : start) + day};
+  }
+  function updateDates() {
+    const {start, end, departureStart} = bookingDateBounds();
+    const limits = [[checkin, "min", start], [checkin, "max", end - day],
+      [checkout, "min", departureStart], [checkout, "max", end]];
+    for (const [field, attr, time] of limits) {
+      const value = isoDate(time);
+      if (field.getAttribute(attr) !== value) field.setAttribute(attr, value);
+    }
   }
   function dateError(field) {
     const isArrival = field === checkin;
@@ -563,9 +569,10 @@
       return "Введите корректную дату в пределах двух лет.";
     }
     const date = dateValue(field);
-    if (date > Date.parse(field.max)) return "Можно выбрать дату не более чем на два года вперёд.";
-    if (isArrival && date < Date.parse(checkin.min)) return "Дата заезда не может быть в прошлом.";
-    if (!isArrival && date < Date.parse(checkout.min)) {
+    const {start, end, departureStart} = bookingDateBounds();
+    if (date > (isArrival ? end - day : end)) return "Можно выбрать дату не более чем на два года вперёд.";
+    if (isArrival && date < start) return "Дата заезда не может быть в прошлом.";
+    if (!isArrival && date < departureStart) {
       return !dateError(checkin) ? "Выезд должен быть позже заезда." : "Выберите дату выезда в будущем.";
     }
     return "";
@@ -662,15 +669,22 @@
   form.addEventListener("input", (event) => {
     const field = event.target;
     if (field === checkin || field === checkout) {
-      updateDates();
       updateEstimate();
+      if (field.hasAttribute("aria-invalid") && !dateError(field)) setError(field);
+      return;
     }
     if (field === commentField) updateCommentCount();
     if (bookingFields.includes(field) && field.hasAttribute("aria-invalid")) setError(field, validate(field));
-    if (field === checkin && checkout.hasAttribute("aria-invalid")) setError(checkout, validate(checkout));
   });
   form.addEventListener("focusout", (event) => {
     const field = event.target;
+    if (field === checkin || field === checkout) {
+      updateDates();
+      updateEstimate();
+      if (field === checkin && (checkout.value || checkout.hasAttribute("aria-invalid"))) {
+        setError(checkout, validate(checkout));
+      }
+    }
     if (bookingFields.includes(field) && (field.value || field.validity.badInput || field.hasAttribute("aria-invalid"))) {
       setError(field, validate(field));
     }
@@ -684,7 +698,11 @@
   }
   form.addEventListener("change", (event) => {
     const field = event.target;
-    if (field === checkin || field === checkout) updateDates();
+    if (field === checkin || field === checkout) {
+      updateEstimate();
+      if (document.activeElement === field) return;
+      updateDates();
+    }
     if (field === guests) updateCapacity();
     if (bookingFields.includes(field) && (field.value || field.hasAttribute("aria-invalid") || field.validity.badInput)) {
       setError(field, validate(field));
